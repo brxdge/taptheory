@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tap Theory: Your feedback. Better experiences.</title>
+<meta name="description" content="Test products and services, share what you really think and get paid for it.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 52 52'%3E%3Cpath d='M8 8h36a6 6 0 0 1 6 6v20a6 6 0 0 1-6 6H26l-10 9v-9H8a6 6 0 0 1-6-6V14a6 6 0 0 1 6-6z' fill='%23FF6B57'/%3E%3Ccircle cx='26' cy='24' r='7' fill='%23FFF4E8'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500&display=swap">
+<style>
+:root{--plum:#3B1F5E;--coral:#FF6B57;--cream:#FFF4E8;--sun:#FFC24B;--white:#FFF;color-scheme:light}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{background:var(--cream);color:var(--plum);font:400 1.0625rem/1.6 "DM Sans",system-ui,sans-serif}
+main{overflow-x:clip}
+h1,h2,h3{font-weight:500;line-height:1.05;letter-spacing:-.03em;text-wrap:balance}
+h2{font-size:clamp(2.5rem,7vw,4.5rem);margin-bottom:2.5rem}
+h3{font-size:1.5rem}
+a{color:inherit;text-decoration-color:var(--coral);text-decoration-thickness:2px;text-underline-offset:4px}
+ul,ol{list-style:none}
+svg{display:block}
+section{position:relative;padding:96px 0}
+.wrap{position:relative;max-width:1120px;margin:0 auto;padding:0 20px}
+button,input,textarea{font:inherit;color:inherit}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border-radius:99px;border:2px solid var(--coral);background:var(--coral);color:var(--plum);font-weight:500;text-decoration:none;cursor:pointer}
+.btn:hover{box-shadow:0 4px 0 var(--plum);transform:translateY(-4px)}
+.btn:active{box-shadow:none;transform:none}
+.btn.outline{background:transparent;border-color:var(--plum)}
+:focus-visible{outline:3px solid var(--plum);outline-offset:3px}
+footer :focus-visible,#about :focus-visible{outline-color:var(--cream)}
+
+header{position:sticky;top:0;z-index:10;background:var(--cream)}
+.bar{display:flex;align-items:center;gap:10px;min-height:70px}
+.logo{display:inline-flex;align-items:center;gap:8px;font-weight:500;font-size:1.45rem;letter-spacing:-.02em;text-decoration:none;margin-right:auto}
+.logo svg{width:34px;height:34px}.logo b{font-weight:500;color:var(--coral)}
+header .btn{min-height:42px;padding:0 18px}
+#menu{width:44px;height:44px;border:0;background:none;cursor:pointer}
+nav{display:none;position:absolute;left:0;right:0;top:100%;background:var(--cream);padding:8px 20px 20px;border-bottom:2px solid var(--plum)}
+nav.open{display:block}nav a{display:block;padding:11px 0;text-decoration:none}nav a:hover{text-decoration:underline}
+
+.hero{padding:40px 0 0}
+.big{position:absolute;width:min(90vw,520px);right:-60px;top:-20px;opacity:.16;pointer-events:none}
+.hero h1{position:relative;font-size:clamp(2.9rem,11vw,7.5rem);line-height:.94;letter-spacing:-.05em}
+.hero h1 span{display:block}
+.intro{position:relative;display:grid;gap:24px;margin-top:28px}
+.intro p{max-width:32rem;font-size:1.2rem}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+.play{margin-top:24px}
+.ask{min-height:190px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center}
+.bubble{position:relative;background:var(--plum);color:var(--cream);border-radius:26px;padding:18px 20px;max-width:34rem}
+.bubble::after{content:"";position:absolute;top:100%;left:var(--tail,50%);border:12px solid transparent;border-top-color:var(--plum);transform:translateX(-50%)}
+.bubble p{font-size:1.15rem;line-height:1.35}
+.choices{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:12px}
+.choices button{background:var(--cream);color:var(--plum);border:0;border-radius:99px;padding:8px 16px;cursor:pointer}
+.choices button:hover{background:var(--sun)}
+.bubble.pop{animation:pop .35s cubic-bezier(.2,1.5,.4,1)}
+@keyframes pop{from{transform:scale(.85);opacity:0}}
+.shelf{display:grid;grid-template-columns:repeat(6,1fr);align-items:end;gap:6px;margin-top:20px;border-bottom:6px solid var(--plum)}
+.item{background:none;border:0;cursor:pointer}
+.item svg{width:100%;max-height:200px;transform-origin:bottom;transition:transform .25s cubic-bezier(.2,1.8,.4,1)}
+.item:hover svg{transform:rotate(-4deg) scale(1.06)}
+.item[aria-pressed=true] svg{transform:translateY(-12px) scale(1.12)}
+.fine{font-size:.875rem;text-align:center;padding:10px 0 28px}
+
+#about{background:var(--plum);color:var(--cream);padding:120px 0}
+#about h2{color:var(--coral);font-size:1.5rem;margin-bottom:1.5rem}
+#about .lead{font-size:clamp(2.4rem,7vw,5.25rem);font-weight:500;line-height:1.06;letter-spacing:-.035em;max-width:16ch;margin-bottom:3rem}
+#about p:not(.lead){max-width:34rem;margin-top:1rem}
+@media (min-width:860px){#about p:not(.lead){margin-left:auto}}
+.js .lead span{opacity:.2;transition:opacity .2s}.js .lead span.on{opacity:1}
+
+.steps{display:grid;gap:18px}
+.steps li{background:var(--white);border-radius:28px;padding:28px;min-height:290px}
+.steps li:nth-child(2){background:var(--sun)}
+.steps li:nth-child(3){background:var(--coral)}
+.top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:24px}
+.num{font-size:8rem;font-weight:500;line-height:.8;letter-spacing:-.06em}
+.top svg{width:44px;height:44px;fill:none;stroke:var(--plum);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.steps h3{font-size:2.25rem;margin-bottom:8px}
+@media (max-width:859px){.steps li{position:sticky;top:90px}.steps li:nth-child(2){top:106px}.steps li:nth-child(3){top:122px}}
+
+#try{background:var(--white)}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.cards li{border-radius:28px 28px 28px 6px;overflow:hidden;background:var(--cream);display:flex;flex-direction:column}
+.cards div{height:170px;display:flex;justify-content:center;align-items:flex-end}
+.cards svg{height:140px;width:105px}
+.cards h3{flex:1;font-size:1.05rem;line-height:1.3;letter-spacing:0;background:var(--cream);position:relative;padding:14px 16px 18px;border-top:4px solid var(--plum)}
+.cards .c0,.cards .c3{background:#ffc24b55}.cards .c1,.cards .c5{background:#ff6b5738}
+
+.why{display:grid;gap:18px}
+.why>div{border-radius:28px;padding:34px 28px;background:var(--coral)}
+.why>div+div{background:var(--plum);color:var(--cream)}
+.why h3{font-size:2.5rem;margin-bottom:16px}
+.why li{font-size:1.2rem;line-height:1.4;padding:16px 0;border-top:1px solid currentColor}
+
+details{background:var(--white);border-radius:18px;margin-bottom:10px}
+summary{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px;font-weight:500;cursor:pointer;list-style:none;border-radius:18px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.75rem;line-height:1;transition:rotate .25s}
+details[open] summary::after{rotate:45deg}
+details p{padding:0 20px 22px}
+#faq h2{align-self:start}
+
+#contact{background:var(--coral)}#contact a{text-decoration-color:var(--plum)}
+form{background:var(--white);border-radius:28px;padding:24px;display:grid;gap:14px;margin-top:32px}
+label{display:grid;gap:5px;font-weight:500}
+input,textarea{width:100%;font-weight:400;background:var(--cream);border:2px solid transparent;border-radius:12px;padding:12px 14px}
+input:focus,textarea:focus{border-color:var(--plum)}
+textarea{min-height:130px;resize:vertical}
+form .btn{background:var(--plum);border-color:var(--plum);color:var(--cream)}
+#status:empty{display:none}
+#contact h2{margin-bottom:1rem;font-size:clamp(2.5rem,5vw,3.5rem)}
+@media (min-width:860px){#contact .split{grid-template-columns:1fr 1fr}}
+
+footer{background:var(--plum);color:var(--cream);padding:56px 0 32px}
+.foot{display:grid;gap:22px}
+footer .logo{justify-self:start}
+footer ul{display:flex;flex-wrap:wrap;gap:8px 24px}
+footer a{text-decoration:none}footer a:hover{text-decoration:underline}
+.small{font-size:.875rem;border-top:1px solid #fff4e833;padding-top:20px;margin-top:30px}
+#note{position:fixed;left:16px;right:16px;bottom:16px;max-width:420px;margin:0 auto;z-index:20;background:var(--plum);color:var(--cream);border:2px solid var(--coral);border-radius:16px;padding:14px 18px}
+#note[hidden]{display:none}
+
+@media (min-width:860px){
+  #menu{display:none}nav{display:flex;position:static;gap:28px;border:0;padding:0;margin-right:18px}header .btn{padding:0 24px}
+  .ask{min-height:160px}
+  .shelf{gap:36px;padding:0 40px}
+  .steps{grid-template-columns:repeat(3,1fr)}.steps li:nth-child(2){margin-top:36px}.steps li:nth-child(3){margin-top:72px}
+  .cards{grid-template-columns:repeat(3,1fr);gap:18px}.cards div{height:230px}.cards svg{height:190px;width:143px}
+  .why{grid-template-columns:1fr 1fr}
+  .split{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px;align-items:start}
+  form{margin-top:0}
+  .foot{grid-template-columns:auto 1fr}.links{justify-self:end}.links ul{justify-content:flex-end}
+}
+@media (max-width:359px){.logo{font-size:1.2rem}.logo svg{width:28px;height:28px}}
+
+/* Energy */
+.js .hero h1 b{display:inline-block;font-weight:500;animation:rise .8s cubic-bezier(.2,1.5,.35,1) both;animation-delay:var(--d)}
+@keyframes rise{from{opacity:0;translate:0 .7em;rotate:8deg}}
+.big{opacity:.3}
+.item svg{overflow:visible}
+.js .item{animation:drop .9s cubic-bezier(.3,1.6,.5,1) both;animation-delay:var(--d)}
+@keyframes drop{from{opacity:0;translate:0 -140px}}
+.js .item:not([aria-pressed=true]) svg{animation:hop 3.6s ease-in-out infinite;animation-delay:var(--d)}
+@keyframes hop{0%,70%,100%{transform:none}76%{transform:scale(1.08,.9)}84%{transform:translateY(-26px) rotate(-7deg)}93%{transform:scale(1.05,.95)}}
+.ticker{overflow:hidden;background:var(--coral);padding:18px 0;font-size:clamp(2rem,6vw,4rem);font-weight:500;line-height:1.2;white-space:nowrap}
+.ticker div{display:flex;width:max-content;animation:run 22s linear infinite}
+.ticker span{display:flex;align-items:center;gap:28px;padding-right:28px}
+.ticker svg{width:.7em;height:.7em}
+@keyframes run{to{transform:translateX(-50%)}}
+
+#try{padding:72px 0}
+.track{display:grid;gap:16px;padding:0 20px}
+.cards.track li{border-radius:36px 36px 36px 8px;min-height:380px;justify-content:space-between;align-items:center;text-align:center;padding:28px 20px;background:var(--sun)}
+.cards.track .c1,.cards.track .c4{background:var(--plum);color:var(--cream)}
+.cards.track .c2,.cards.track .c5{background:var(--coral)}
+.cards.track div{height:auto;flex:1;align-items:center;width:100%}
+.cards.track svg{width:auto;height:min(38svh,320px);overflow:visible}
+.cards.track h3{flex:none;border:0;background:none;padding:0;font-size:clamp(1.6rem,3.5vw,2.6rem);line-height:1.1}
+.cards.track .c1 svg,.cards.track .c4 svg{width:min(64vw,34svh,320px);height:auto;aspect-ratio:1;background:var(--cream);border-radius:50%;padding:36px;color:var(--plum)}
+.js #try{height:420vh;padding:0}
+.js .pin{position:sticky;top:70px;height:calc(100svh - 70px);display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.js #try h2{margin-bottom:1.25rem}
+.js .track{display:flex;width:max-content;translate:var(--x,0) 0}
+.js .cards.track li{width:min(78vw,480px);height:min(62svh,560px);min-height:0;rotate:var(--tilt,0deg)}
+.js .cards.track svg{translate:var(--px,0) 0;height:min(34svh,320px)}
+.js .steps li,.js .why>div{opacity:0}
+.js .steps li.in,.js .why>div.in{opacity:1;animation:fly .8s cubic-bezier(.2,1.4,.4,1) backwards}
+.steps li:nth-child(2).in{animation-delay:.12s!important}.steps li:nth-child(3).in{animation-delay:.24s!important}
+@keyframes fly{from{opacity:0;translate:0 90px;rotate:6deg}}
+@media (max-width:859px){.js .steps li.in{animation-name:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}.cards svg{translate:none!important}}
+.hp{position:absolute!important;left:-9999px;width:1px;height:1px;opacity:0}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="mark" viewBox="0 0 52 52"><path d="M8 8h36a6 6 0 0 1 6 6v20a6 6 0 0 1-6 6H26l-10 9v-9H8a6 6 0 0 1-6-6V14a6 6 0 0 1 6-6z" fill="#FF6B57"/><circle cx="26" cy="24" r="7" fill="#FFF4E8"/></symbol><symbol id="p-food" viewBox="0 0 120 160"><path d="M68 52L82 6l10 3-13 45" fill="#3B1F5E"/><path d="M24 58h72l-10 100H34z" fill="#FF6B57"/><rect x="18" y="46" width="84" height="14" rx="7" fill="#3B1F5E"/><path d="M29 94h62l-3 34H32z" fill="#FFF4E8"/><circle cx="60" cy="111" r="10" fill="#FFC24B"/></symbol><symbol id="p-beauty" viewBox="0 0 120 160"><path d="M52 20h34v10H66v20H52z" fill="#3B1F5E"/><rect x="45" y="46" width="28" height="18" rx="3" fill="#3B1F5E"/><rect x="28" y="62" width="62" height="96" rx="22" fill="#FFC24B"/><rect x="40" y="94" width="38" height="40" rx="6" fill="#FFF4E8"/><path d="M59 101c8 10 10 14 10 18a10 10 0 0 1-20 0c0-4 2-8 10-18z" fill="#FF6B57"/></symbol><symbol id="p-apps" viewBox="0 0 120 160"><rect x="26" y="20" width="68" height="138" rx="14" fill="#3B1F5E"/><rect x="32" y="30" width="56" height="116" rx="7" fill="#FFF4E8"/><rect x="39" y="40" width="42" height="34" rx="6" fill="#FF6B57"/><rect x="39" y="81" width="18" height="18" rx="5" fill="#FFC24B"/><rect x="63" y="81" width="18" height="18" rx="5" fill="#3B1F5E"/><rect x="39" y="108" width="42" height="8" rx="4" fill="#3B1F5E" opacity=".3"/><rect x="39" y="124" width="28" height="8" rx="4" fill="#3B1F5E" opacity=".3"/></symbol><symbol id="p-games" viewBox="0 0 120 160"><path d="M32 84h56c22 0 30 30 30 56 0 24-22 22-34 0H36c-12 22-34 24-34 0 0-26 8-56 30-56z" fill="#3B1F5E"/><path d="M28 102h10v10h10v10H38v10H28v-10H18v-10h10z" fill="#FFF4E8"/><circle cx="90" cy="106" r="7" fill="#FF6B57"/><circle cx="78" cy="122" r="7" fill="#FFC24B"/></symbol><symbol id="p-online" viewBox="0 0 120 160"><path d="M40 70V52a20 20 0 0 1 40 0v18" fill="none" stroke="#3B1F5E" stroke-width="8" stroke-linecap="round"/><path d="M20 66h80l8 92H12z" fill="#FF6B57"/><circle cx="40" cy="80" r="4" fill="#3B1F5E"/><circle cx="80" cy="80" r="4" fill="#3B1F5E"/><path d="M42 100h36a6 6 0 0 1 6 6v18a6 6 0 0 1-6 6H64l-11 10v-10H42a6 6 0 0 1-6-6v-18a6 6 0 0 1 6-6z" fill="#FFF4E8"/></symbol><symbol id="p-tech" viewBox="0 0 120 160"><rect x="24" y="40" width="72" height="118" rx="26" fill="#3B1F5E"/><circle cx="60" cy="116" r="24" fill="#FFC24B"/><circle cx="60" cy="116" r="9" fill="#3B1F5E"/><circle cx="60" cy="68" r="10" fill="#FF6B57"/></symbol></svg>
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#top" aria-label="Tap Theory, back to top"><svg viewBox="0 0 52 52" aria-hidden="true"><use href="#mark"/></svg><span>tap<b>theory</b></span></a>
+    <nav id="nav" aria-label="Main">
+      <a href="#about">About</a><a href="#how">How it works</a><a href="#faq">FAQ</a><a href="#contact">Contact</a>
+    </nav>
+    <a class="btn" href="#" data-join>Join now</a>
+    <button id="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</header>
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <svg class="big" viewBox="0 0 52 52" aria-hidden="true"><use href="#mark"/></svg>
+    <h1><span>Your feedback.</span> Better experiences.</h1>
+    <div class="intro">
+      <p>Tap Theory connects everyday people with the brands behind the products and services they use. Test them, share what you really think and get paid for it.</p>
+      <div class="actions"><a class="btn" href="#" data-join>Join now</a><a class="btn outline" href="#how">See how it works</a></div>
+    </div>
+    <div class="play">
+      <div class="ask"><div class="bubble" aria-live="polite"><p>Go on, tap something on the shelf.</p></div></div>
+      <div class="shelf"><button type="button" class="item" data-i="0" aria-label="Sample question: Food and drinks" aria-pressed="false"><svg viewBox="0 0 120 160" aria-hidden="true"><use href="#p-food"/></svg></button><button type="button" class="item" data-i="1" aria-label="Sample question: Beauty and personal care" aria-pressed="false"><svg viewBox="0 0 120 160" aria-hidden="true"><use href="#p-beauty"/></svg></button><button type="button" class="item" data-i="2" aria-label="Sample question: Apps and websites" aria-pressed="false"><svg viewBox="0 0 120 160" aria-hidden="true"><use href="#p-apps"/></svg></button><button type="button" class="item" data-i="3" aria-label="Sample question: Games and entertainment" aria-pressed="false"><svg viewBox="0 0 120 160" aria-hidden="true"><use href="#p-games"/></svg></button><button type="button" class="item" data-i="4" aria-label="Sample question: Online services like shopping, streaming and banking" aria-pressed="false"><svg viewBox="0 0 120 160" aria-hidden="true"><use href="#p-online"/></svg></button><button type="button" class="item" data-i="5" aria-label="Sample question: Tech and home products" aria-pressed="false"><svg viewBox="0 0 120 160" aria-hidden="true"><use href="#p-tech"/></svg></button></div>
+      <p class="fine">Sample questions, just for fun. Nothing is saved.</p>
+    </div>
+  </div>
+</section>
+<div class="ticker" aria-hidden="true"><div><span>Test it<svg viewBox="0 0 10 10"><circle cx="5" cy="5" r="5" fill="#3B1F5E"/></svg></span><span>Say what you think<svg viewBox="0 0 10 10"><circle cx="5" cy="5" r="5" fill="#3B1F5E"/></svg></span><span>Get paid<svg viewBox="0 0 10 10"><circle cx="5" cy="5" r="5" fill="#3B1F5E"/></svg></span><span>Test it<svg viewBox="0 0 10 10"><circle cx="5" cy="5" r="5" fill="#3B1F5E"/></svg></span><span>Say what you think<svg viewBox="0 0 10 10"><circle cx="5" cy="5" r="5" fill="#3B1F5E"/></svg></span><span>Get paid<svg viewBox="0 0 10 10"><circle cx="5" cy="5" r="5" fill="#3B1F5E"/></svg></span><span>Test it<svg viewBox="0 0 10 10"><circle cx="5" cy="5" r="5" fill="#3B1F5E"/></svg></span><span>Say what you think<svg viewBox="0 0 10 10"><circle cx="5" cy="5" r="5" fill="#3B1F5E"/></svg></span><span>Get paid<svg viewBox="0 0 10 10"><circle cx="5" cy="5" r="5" fill="#3B1F5E"/></svg></span><span>Test it<svg viewBox="0 0 10 10"><circle cx="5" cy="5" r="5" fill="#3B1F5E"/></svg></span><span>Say what you think<svg viewBox="0 0 10 10"><circle cx="5" cy="5" r="5" fill="#3B1F5E"/></svg></span><span>Get paid<svg viewBox="0 0 10 10"><circle cx="5" cy="5" r="5" fill="#3B1F5E"/></svg></span></div></div>
+<section id="about"><svg class="ghost" data-drift=".15" viewBox="0 0 52 52" aria-hidden="true"><use href="#mark"/></svg><div class="wrap"><h2>About us</h2><p class="lead">Tap Theory exists to make everyday products and services better to use.</p>
+    <div class="aboutgrid"><div class="body">
+    <p>Most brands never hear from the people who actually use what they make. We fix that. We put products and services in the hands of real people and collect their honest feedback. Brands get the real picture. You get paid for your time.</p>
+    <p>Every great experience starts with someone saying what works and what doesn't. That is your role here. Your feedback goes straight to the teams building the things you use.</p>
+    </div><div class="cluster" aria-hidden="true"><svg class="prod a" viewBox="0 0 120 160" data-drift="-0.06"><use href="#p-food"/></svg><svg class="prod b" viewBox="0 0 120 160" data-drift="-0.12"><use href="#p-apps"/></svg><svg class="prod c" viewBox="0 0 120 160" data-drift="-0.04"><use href="#p-tech"/></svg></div></div>
+  </div></section>
+<section id="how"><div class="wrap"><h2>How it works</h2><ol class="steps">
+      <li><span class="num" aria-hidden="true">1</span><h3>Join</h3><p>Create your profile so we can match you with surveys that fit you.</p><div class="art"><svg viewBox="0 0 160 110" aria-hidden="true"><rect x="14" y="14" width="132" height="82" rx="14" fill="#3B1F5E"/><circle cx="50" cy="48" r="16" fill="#FF6B57"/><rect x="78" y="36" width="52" height="8" rx="4" fill="#FFF4E8"/><rect x="78" y="52" width="36" height="8" rx="4" fill="#FFF4E8" opacity=".5"/><rect x="30" y="74" width="100" height="8" rx="4" fill="#FFF4E8" opacity=".25"/><g class="badge"><circle cx="138" cy="20" r="17" fill="#FFC24B"/><path d="M130 20l6 6 11-12" fill="none" stroke="#3B1F5E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g></svg></div></li>
+      <li><span class="num" aria-hidden="true">2</span><h3>Test</h3><p>Use a product or service the way you normally would, then share your feedback in a short survey. Some products are sent to you and others you test online.</p><div class="art"><svg viewBox="0 0 160 130" aria-hidden="true"><rect x="34" y="28" width="92" height="62" rx="10" fill="#FF6B57"/><rect x="28" y="16" width="104" height="18" rx="8" fill="#3B1F5E"/><rect x="56" y="46" width="48" height="28" rx="6" fill="#FFF4E8"/><circle cx="80" cy="60" r="7" fill="#FFC24B"/><g transform="translate(22,114)"><polygon class="st" style="--i:0" points="0,-11 3.2,-4.4 10.5,-3.4 5.2,1.7 6.5,9 0,5.5 -6.5,9 -5.2,1.7 -10.5,-3.4 -3.2,-4.4" fill="#3B1F5E"/></g><g transform="translate(51,114)"><polygon class="st" style="--i:1" points="0,-11 3.2,-4.4 10.5,-3.4 5.2,1.7 6.5,9 0,5.5 -6.5,9 -5.2,1.7 -10.5,-3.4 -3.2,-4.4" fill="#3B1F5E"/></g><g transform="translate(80,114)"><polygon class="st" style="--i:2" points="0,-11 3.2,-4.4 10.5,-3.4 5.2,1.7 6.5,9 0,5.5 -6.5,9 -5.2,1.7 -10.5,-3.4 -3.2,-4.4" fill="#3B1F5E"/></g><g transform="translate(109,114)"><polygon class="st" style="--i:3" points="0,-11 3.2,-4.4 10.5,-3.4 5.2,1.7 6.5,9 0,5.5 -6.5,9 -5.2,1.7 -10.5,-3.4 -3.2,-4.4" fill="#3B1F5E"/></g><g transform="translate(138,114)"><polygon class="st" style="--i:4" points="0,-11 3.2,-4.4 10.5,-3.4 5.2,1.7 6.5,9 0,5.5 -6.5,9 -5.2,1.7 -10.5,-3.4 -3.2,-4.4" fill="#3B1F5E"/></g></svg></div></li>
+      <li><span class="num" aria-hidden="true">3</span><h3>Earn</h3><p>Get paid for your feedback and cash out when you are ready.</p><div class="art"><svg viewBox="0 0 160 110" aria-hidden="true"><rect x="38" y="78" width="84" height="22" rx="11" fill="#FFC24B" stroke="#3B1F5E" stroke-width="4"/><path d="M60 89h40" stroke="#3B1F5E" stroke-width="3" stroke-linecap="round" opacity=".35"/><rect x="38" y="58" width="84" height="22" rx="11" fill="#FFC24B" stroke="#3B1F5E" stroke-width="4"/><path d="M60 69h40" stroke="#3B1F5E" stroke-width="3" stroke-linecap="round" opacity=".35"/><rect x="38" y="38" width="84" height="22" rx="11" fill="#FFC24B" stroke="#3B1F5E" stroke-width="4"/><path d="M60 49h40" stroke="#3B1F5E" stroke-width="3" stroke-linecap="round" opacity=".35"/><g class="coin"><circle cx="80" cy="14" r="15" fill="#FFC24B" stroke="#3B1F5E" stroke-width="4"/><circle cx="80" cy="14" r="5" fill="#FF6B57"/></g></svg></div></li>
+    </ol></div></section>
+<section id="try"><div class="pin"><div class="wrap"><h2>If people use it, we can test it.</h2></div><ul class="cards track" aria-label="What you can try"><li class="c0"><div><img src="images/food.jpg" alt="Camera screen showing a table of pasta, pizza and wine" width="1080" height="1350" style="object-position:50% 50%" loading="lazy" decoding="async"></div><h3>Food and drinks</h3></li><li class="c1"><div><img src="images/beauty.jpg" alt="Skincare bottles on a bathroom counter while a woman applies product" width="1132" height="1895" style="object-position:50% 60%" loading="lazy" decoding="async"></div><h3>Beauty and personal care</h3></li><li class="c2"><div><img src="images/apps.jpg" alt="A tablet, phone and laptop showing the same website" width="1200" height="800" style="object-position:32% 50%" loading="lazy" decoding="async"></div><h3>Apps and websites</h3></li><li class="c3"><div><img src="images/games.jpg" alt="Someone relaxing on a sofa with a game controller in front of a TV" width="1027" height="1369" style="object-position:50% 55%" loading="lazy" decoding="async"></div><h3>Games and entertainment</h3></li><li class="c4"><div><img src="images/online.jpg" alt="A phone, shopping cart and parcels on a pink background" width="626" height="352" style="object-position:50% 50%" loading="lazy" decoding="async"></div><h3>Online services like shopping, streaming and banking</h3></li><li class="c5"><div><img src="images/tech.jpg" alt="Smart home devices on a wooden table" width="810" height="1440" style="object-position:50% 50%" loading="lazy" decoding="async"></div><h3>Tech and home products</h3></li></ul></div></section>
+<section id="why"><div class="wrap"><h2>Why Tap Theory</h2><div class="why">
+      <div><h3>For you</h3><ul><li>Get paid for your honest opinion</li><li>Try new things before most people do</li><li>Short surveys that fit your day</li><li>Your feedback helps shape real products</li></ul></div>
+      <div><h3>For brands</h3><ul><li>Real feedback from real consumers</li><li>Your product in the hands of the right people</li><li>Clear answers on what works and what doesn't</li></ul></div>
+    </div></div></section>
+<section id="faq"><div class="wrap split"><div class="side"><h2>FAQ</h2><p>Tap a question to see the answer.</p><figure class="faqphoto"><img src="images/faq.jpg" alt="A smiling woman holding up a phone" width="900" height="1349" loading="lazy" decoding="async"><div class="phonescreen" aria-hidden="true"><svg viewBox="0 0 52 52"><use href="#mark"/></svg><div class="typing"><i></i><i></i><i></i></div></div></figure></div><div class="chat"><details open><summary>What is Tap Theory?</summary><p>Tap Theory connects everyday people with brands. You test products and services and share honest feedback. Brands use it to build better experiences and you get paid for your time.</p></details><details><summary>How do I get paid?</summary><p>You earn money for each survey you complete. Once your feedback is approved, the money shows up in your account. You can cash out when you are ready. Payout options are listed inside your account.</p></details><details><summary>How much can I earn?</summary><p>It depends on the survey. Every one shows what it pays before you start, so you always know up front.</p></details><details><summary>Is it free to join?</summary><p>Yes. It costs nothing to sign up and you never have to buy anything.</p></details><details><summary>Do I have to say nice things?</summary><p>No. We want your honest opinion. Good or bad, it helps brands make things better.</p></details><details><summary>What kind of things will I try?</summary><p>All kinds. Food and drinks, beauty products, apps, websites, games, online services and more. We match you with surveys based on your profile.</p></details><details><summary>How long does a survey take?</summary><p>Every survey is different. The length depends on the brand and what they want to learn. You will see the details before you start.</p></details><details><summary>Who can join?</summary><p>You must be the legal age of majority in your province or state. That age is set by local law, so it depends on where you live. We are opening up by region. Sign up and we will let you know when surveys are ready for you.</p></details><details><summary>Is my information safe?</summary><p>Yes. We keep your personal details private and we never sell them. You can read more in our <a href="#" data-page="privacy">Privacy Policy</a>.</p></details><details><summary>I am a brand. How do I work with Tap Theory?</summary><p>We would love to hear from you. Email us at <a href="mailto:info@taptheory.co">info@taptheory.co</a> and tell us what you want to test.</p></details></div></div></section>
+<section id="contact"><div class="wrap split">
+  <div><h2>Questions? Get in touch.</h2><p>Questions about surveys, payments or working with us? Send us a message or email us at <a href="mailto:info@taptheory.co">info@taptheory.co</a>.</p></div>
+  <form id="form">
+      <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <label>Name<input name="name" autocomplete="name" required></label>
+      <label>Email<input name="email" type="email" autocomplete="email" required></label>
+      <label>Message<textarea name="message" required></textarea></label>
+      <button class="btn" type="submit">Send message</button>
+      <p id="status" role="status"></p>
+    </form>
+</div></section>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <a class="logo" href="#top" aria-label="Tap Theory, back to top"><svg viewBox="0 0 52 52" aria-hidden="true"><use href="#mark"/></svg><span>tap<b>theory</b></span></a>
+      <div class="links">
+        <ul><li><a href="#about">About</a></li><li><a href="#how">How it works</a></li><li><a href="#faq">FAQ</a></li><li><a href="#contact">Contact</a></li></ul>
+        <ul style="margin-top:12px"><li><a href="#" data-page="privacy">Privacy Policy</a></li><li><a href="#" data-page="terms">Terms</a></li><li><a href="mailto:info@taptheory.co">info@taptheory.co</a></li></ul>
+      </div>
+    </div>
+    <p class="small">© 2026 Tap Theory. All rights reserved.</p>
+  </div>
+</footer>
+<dialog id="signup" aria-labelledby="sg-title">
+  <div class="sg">
+    <aside class="sg-side">
+      <svg class="sg-ghost" viewBox="0 0 52 52" aria-hidden="true"><use href="#mark"/></svg>
+      <h2 id="sg-title">Create your profile</h2>
+      <p>So we can match you with surveys that fit you.</p>
+      <p class="sg-free">It costs nothing to sign up and you never have to buy anything.</p>
+    </aside>
+    <div class="sg-main">
+      <button type="button" class="sg-close" aria-label="Close"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+      <div class="sg-prog" aria-hidden="true"><i></i><i></i><i></i></div>
+      <p class="sg-count" id="sgcount">Step 1 of 3</p>
+      <form id="sgform" novalidate>
+        <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <fieldset aria-labelledby="sg-h1">
+          <h3 id="sg-h1" tabindex="-1">About you</h3>
+          <label>Name<input name="name" autocomplete="name" aria-describedby="e-name"><span class="err" id="e-name"></span></label>
+          <label>Email<input name="email" type="email" inputmode="email" autocomplete="email" aria-describedby="e-email"><span class="err" id="e-email"></span></label>
+          <label>Where do you live?<input name="region" autocomplete="off" placeholder="Country, and province or state" aria-describedby="e-region"><span class="err" id="e-region"></span></label>
+        </fieldset>
+        <fieldset aria-labelledby="sg-h2" hidden>
+          <h3 id="sg-h2" tabindex="-1">What would you like to try?</h3>
+          <div class="tiles"><label class="tile"><input type="checkbox" name="interest" value="Food and drinks"><span><svg viewBox="0 0 120 160" aria-hidden="true"><use href="#p-food"/></svg><b>Food and drinks</b></span></label><label class="tile"><input type="checkbox" name="interest" value="Beauty and personal care"><span><svg viewBox="0 0 120 160" aria-hidden="true"><use href="#p-beauty"/></svg><b>Beauty and personal care</b></span></label><label class="tile"><input type="checkbox" name="interest" value="Apps and websites"><span><svg viewBox="0 0 120 160" aria-hidden="true"><use href="#p-apps"/></svg><b>Apps and websites</b></span></label><label class="tile"><input type="checkbox" name="interest" value="Games and entertainment"><span><svg viewBox="0 0 120 160" aria-hidden="true"><use href="#p-games"/></svg><b>Games and entertainment</b></span></label><label class="tile"><input type="checkbox" name="interest" value="Online services like shopping, streaming and banking"><span><svg viewBox="0 0 120 160" aria-hidden="true"><use href="#p-online"/></svg><b>Online services like shopping, streaming and banking</b></span></label><label class="tile"><input type="checkbox" name="interest" value="Tech and home products"><span><svg viewBox="0 0 120 160" aria-hidden="true"><use href="#p-tech"/></svg><b>Tech and home products</b></span></label></div><span class="err" id="e-interest"></span>
+          <p class="sg-q" id="sg-how">How do you like to test?</p>
+          <div class="pills" role="radiogroup" aria-labelledby="sg-how">
+            <label><input type="radio" name="mode" value="Products sent to me"><span>Products sent to me</span></label>
+            <label><input type="radio" name="mode" value="Online only"><span>Online only</span></label>
+            <label><input type="radio" name="mode" value="Both" checked><span>Both</span></label>
+          </div>
+        </fieldset>
+        <fieldset aria-labelledby="sg-h3" hidden>
+          <h3 id="sg-h3" tabindex="-1">Almost done</h3>
+          <label class="check"><input type="checkbox" name="age"><span>I am the legal age of majority where I live.</span></label><span class="err" id="e-age"></span>
+          <label class="check"><input type="checkbox" name="terms"><span>I agree to the <a href="#" data-sg="privacy">Privacy Policy</a> and <a href="#" data-sg="terms">Terms</a>.</span></label><span class="err" id="e-terms"></span>
+          <p class="sg-fine">We are opening up by region. Sign up and we will let you know when surveys are ready for you.</p>
+        </fieldset>
+        <p class="err" id="sgstatus" role="status"></p>
+        <div class="sg-actions"><button type="button" class="btn outline" id="sgback" hidden>Back</button><button type="submit" class="btn" id="sgnext">Next</button></div>
+      </form>
+      <div class="sg-done" id="sgdone" hidden tabindex="-1">
+        <svg viewBox="0 0 52 52" aria-hidden="true"><path d="M8 8h36a6 6 0 0 1 6 6v20a6 6 0 0 1-6 6H26l-10 9v-9H8a6 6 0 0 1-6-6V14a6 6 0 0 1 6-6z" fill="#FF6B57"/><path d="M18 24l6 6 11-12" fill="none" stroke="#FFF4E8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <h3 id="sgdone-h"></h3><p id="sgdone-p"></p>
+        <button type="button" class="btn" id="sgfinish">Close</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+<div id="note" role="status" hidden></div>
+<style>
+#faq{background:var(--sun);overflow:hidden}
+#faq h2{font-size:clamp(5rem,24vw,11rem);line-height:.82;letter-spacing:-.07em;margin-bottom:1.25rem}
+#faq .side p{font-size:1.2rem;max-width:16rem}
+.qmark{width:clamp(120px,30vw,230px);margin-top:28px;rotate:-8deg;animation:bob 4s ease-in-out infinite alternate}
+@keyframes bob{to{translate:0 -16px;rotate:6deg}}
+#faq details{background:none;border-radius:0;margin:0 0 20px;display:grid}
+#faq summary{justify-self:end;max-width:94%;padding:14px 16px 14px 22px;background:var(--coral);border-radius:26px 26px 6px 26px;font-size:1.15rem;line-height:1.3;transition:transform .2s}
+#faq summary:hover{transform:translateX(-6px) rotate(-.6deg)}
+#faq summary::after{flex:none;width:30px;height:30px;border-radius:50%;background:var(--cream);display:grid;place-items:center;font-size:1.4rem}
+#faq details p,#faq .dots{justify-self:start;max-width:94%;margin-top:10px;padding:18px 22px;background:var(--plum);color:var(--cream);border-radius:26px 26px 26px 6px}
+#faq details p{transform-origin:left top;animation:ans .45s cubic-bezier(.2,1.5,.4,1)}
+#faq details p a{text-decoration-color:var(--coral)}
+@keyframes ans{from{opacity:0;transform:scale(.8) translateY(10px)}}
+#faq .dots{display:none;gap:6px}
+#faq .dots i{width:9px;height:9px;border-radius:50%;background:var(--cream);animation:blink 1s infinite}
+#faq .dots i:nth-child(2){animation-delay:.15s}#faq .dots i:nth-child(3){animation-delay:.3s}
+@keyframes blink{50%{translate:0 -6px;opacity:.4}}
+#faq details.typing .dots{display:flex}#faq details.typing p{display:none}
+.js #faq details{opacity:0;translate:50px 0;transition:opacity .5s,translate .6s cubic-bezier(.2,1.4,.4,1)}
+.js #faq details.in{opacity:1;translate:0 0}
+@media (min-width:860px){#faq .split{grid-template-columns:.8fr 1.2fr}#faq .side{position:sticky;top:110px}}
+</style>
+<style>
+/* About */
+#about{overflow:hidden}
+#about .wrap{z-index:1}
+.ghost{position:absolute;right:-12%;top:4%;width:min(80vw,620px);opacity:.14;pointer-events:none}
+.js .lead span{display:inline-block;translate:0 .18em;transition:opacity .2s,translate .4s cubic-bezier(.2,1.6,.4,1)}
+.js .lead span.on{translate:0 0}
+.aboutgrid{display:grid;gap:56px;align-items:end}
+#about .aboutgrid .body p{margin:0 0 1.25rem;max-width:34rem;padding-left:22px;border-left:4px solid var(--coral);font-size:1.15rem}
+#about .aboutgrid .body p:first-child{font-size:1.4rem;line-height:1.45}
+.cluster{position:relative;width:min(100%,420px);aspect-ratio:1.15;background:var(--sun);border-radius:42% 42% 42% 6%/48% 48% 48% 6%;justify-self:center}
+.cluster::after{content:"";position:absolute;left:0;bottom:-20px;width:60px;height:40px;background:var(--sun);clip-path:polygon(0 0,100% 0,0 100%)}
+.prod{position:absolute;width:30%;height:auto;overflow:visible;translate:0 var(--dy,0);transition:rotate .3s cubic-bezier(.2,1.8,.4,1)}
+.prod.a{left:8%;bottom:16%}.prod.b{left:36%;bottom:13%;width:32%}.prod.c{right:7%;bottom:18%;width:27%}
+.prod:hover{rotate:-6deg}
+@media (min-width:860px){.aboutgrid{grid-template-columns:1fr 1fr;gap:72px}.cluster{order:-1;justify-self:start}}
+
+/* How it works */
+.steps li{display:flex;flex-direction:column;min-height:400px;transition:transform .3s cubic-bezier(.2,1.6,.4,1),box-shadow .3s}
+.steps .num{font-size:9rem;margin-bottom:22px}
+.steps h3{font-size:2.5rem}
+.steps li>p{max-width:22rem}
+.art{margin-top:auto;padding-top:24px;align-self:flex-end;width:min(100%,230px)}
+.art svg{display:block;width:100%;height:auto;overflow:visible}
+.art svg *{transform-box:fill-box;transform-origin:center}
+.js .badge,.js .st{scale:0}
+.js .in .badge{scale:1;transition:scale .5s cubic-bezier(.2,2.2,.4,1) .6s}
+.js .in .st{scale:1;transition:scale .4s cubic-bezier(.2,2.2,.4,1);transition-delay:calc(.6s + var(--i)*.13s)}
+.js .coin{translate:0 -90px;opacity:0}
+.js .in .coin{translate:0 0;opacity:1;transition:translate .8s cubic-bezier(.3,1.8,.5,1) .6s,opacity .2s .6s}
+@media (min-width:860px){
+  .steps li{position:relative}
+  .steps li:hover{transform:translateY(-12px) rotate(-1.2deg);box-shadow:0 22px 0 -10px #3b1f5e22}
+  .steps li:not(:last-child)::after{content:"";position:absolute;right:-40px;top:44px;width:60px;height:40px;z-index:2;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 28' fill='none' stroke='%233B1F5E' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 5C18 3 34 8 40 22' stroke-dasharray='.1 7'/%3E%3Cpath d='M31 19l9 4 3-10'/%3E%3C/svg%3E") center/contain no-repeat}
+}
+@media (max-width:859px){.steps li{min-height:360px}.steps .num{font-size:7rem}}
+@media (prefers-reduced-motion:reduce){.prod{translate:none!important}.ghost{translate:none!important}.js .badge,.js .st{scale:1}.js .coin{translate:none;opacity:1}}
+</style>
+<style>
+/* Sign up */
+html:has(dialog[open]){overflow:hidden}
+#signup [hidden]{display:none!important}
+#signup{border:0;padding:0;background:var(--cream);color:var(--plum);width:100%;max-width:none;height:100dvh;max-height:none;overflow:auto;overscroll-behavior:contain}
+#signup::backdrop{background:#3b1f5ecc}
+#signup[open]{animation:sheet .45s cubic-bezier(.2,1.2,.4,1)}
+@keyframes sheet{from{opacity:0;translate:0 40px}}
+.sg{display:grid;min-height:100%;grid-template-rows:auto 1fr}
+.sg-side{position:relative;overflow:hidden;background:var(--plum);color:var(--cream);padding:22px 64px 22px 20px}
+.sg-side h2{font-size:1.5rem;margin:0;line-height:1.1}
+.sg-side p{display:none}
+.sg-ghost{position:absolute;width:120px;right:-24px;top:-14px;opacity:.25;pointer-events:none}
+.sg-main{position:relative;padding:22px 20px 32px}
+.sg-close{position:absolute;right:12px;top:-52px;width:44px;height:44px;border:0;border-radius:50%;background:var(--cream);color:var(--plum);display:grid;place-items:center;cursor:pointer;z-index:2}
+.sg-prog{display:flex;gap:6px}
+.sg-prog i{flex:1;height:8px;border-radius:9px;background:#3b1f5e22;transition:background .3s}
+.sg-prog i.on{background:var(--coral)}
+.sg-count{margin:10px 0 18px;font-size:.95rem}
+#sgform fieldset{border:0;display:grid;gap:16px;animation:step .4s cubic-bezier(.2,1.3,.4,1)}
+@keyframes step{from{opacity:0;translate:30px 0}}
+#sgform fieldset[hidden]{display:none}
+#signup h3{font-size:clamp(1.9rem,6vw,2.5rem);outline:0;margin-bottom:4px}
+#signup label{display:grid;gap:6px;font-weight:500}
+#signup input:not([type=checkbox]):not([type=radio]){width:100%;min-height:52px;font:400 1rem "DM Sans",system-ui,sans-serif;color:var(--plum);background:var(--white);border:2px solid #3b1f5e33;border-radius:14px;padding:0 16px}
+#signup input:focus{border-color:var(--plum)}
+#signup input[aria-invalid=true]{border-color:#B3261E}
+.err{color:#B3261E;font-size:.9rem;font-weight:500;min-height:0}
+.err:empty{display:none}
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.tile{position:relative;cursor:pointer}
+.tile input,.pills input,.check input{position:absolute;opacity:0;pointer-events:none}
+.tile span{display:flex;flex-direction:column;align-items:center;gap:8px;height:100%;padding:14px 10px 12px;background:var(--white);border:3px solid transparent;border-radius:20px;text-align:center;font-weight:500;font-size:.95rem;line-height:1.25;transition:transform .2s cubic-bezier(.2,1.8,.4,1),border-color .2s}
+.tile svg{width:46px;height:62px;overflow:visible}
+.tile b{font-weight:500}
+.tile:hover span{transform:translateY(-3px)}
+.tile input:checked+span{border-color:var(--coral);transform:scale(1.03)}
+.tile input:checked+span::after{content:"";position:absolute;right:8px;top:8px;width:22px;height:22px;border-radius:50%;background:var(--coral) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233B1F5E' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/70% no-repeat}
+.sg-q{font-weight:500;margin-top:8px}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pills span{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:99px;background:var(--white);border:2px solid transparent;cursor:pointer;font-weight:400}
+.pills input:checked+span{background:var(--plum);color:var(--cream)}
+.check{grid-template-columns:auto 1fr;align-items:start;gap:12px!important;font-weight:400!important;position:relative}
+.check span{position:relative;padding-left:40px;line-height:1.45;min-height:28px}
+.check span::before{content:"";position:absolute;left:0;top:0;width:28px;height:28px;border-radius:9px;background:var(--white);border:2px solid #3b1f5e33}
+.check input:checked+span::before{background:var(--coral) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233B1F5E' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/75% no-repeat;border-color:var(--coral)}
+.check{display:block!important}
+#signup :is(input):focus-visible+span,#signup .tile input:focus-visible+span,#signup .pills input:focus-visible+span{outline:3px solid var(--plum);outline-offset:3px}
+.sg-fine{font-size:.95rem}
+.sg-actions{display:flex;gap:10px;margin-top:22px}
+.sg-actions .btn{flex:1}
+.sg-done{text-align:center;display:grid;justify-items:center;gap:14px;padding:30px 0;outline:0}
+.sg-done svg{width:150px;animation:pop2 .7s cubic-bezier(.2,2,.4,1)}
+@keyframes pop2{from{scale:.2;rotate:-20deg;opacity:0}}
+.sg-done p{max-width:26rem}
+@media (min-width:860px){
+  #signup{width:min(980px,calc(100% - 48px));height:min(720px,92dvh);max-height:none;border-radius:32px;margin:auto}
+  .sg{grid-template-columns:.85fr 1.15fr;grid-template-rows:1fr;min-height:100%}
+  .sg-side{padding:44px 36px;display:flex;flex-direction:column;gap:16px;justify-content:flex-end;min-height:100%}
+  .sg-side h2{font-size:clamp(2.4rem,4vw,3.4rem);letter-spacing:-.03em;position:relative}
+  .sg-side p{display:block;position:relative;font-size:1.1rem}
+  .sg-side .sg-free{font-size:.95rem;opacity:.85}
+  .sg-ghost{width:420px;right:-120px;top:-60px}
+  .sg-main{padding:44px 44px 36px}
+  .sg-close{top:16px;right:16px;background:var(--white)}
+  .sg-main{padding-top:56px}
+}
+#sgform .btn{background:var(--coral);border-color:var(--coral);color:var(--plum)}
+#sgform .btn.outline{background:transparent;border-color:var(--plum)}
+@media (min-width:860px){.tiles{grid-template-columns:repeat(3,1fr)}}
+#sgform{background:none;border-radius:0;padding:0;margin:0;display:flex;flex-direction:column;flex:1}
+.sg-main{display:flex;flex-direction:column}
+.sg-actions{margin-top:auto!important;padding-top:24px}
+.tile svg{width:38px;height:50px}
+.tile span{padding:12px 8px 10px;font-size:.9rem}
+.check span{display:block}
+#signup label{gap:8px}
+#signup input:focus-visible{outline-offset:2px}
+@media (max-width:859px){.sg-close{top:11px;right:12px;position:fixed;background:var(--cream)}}
+</style>
+<style>
+/* Photo panels */
+.cards.track li{position:relative;overflow:hidden;padding:0;display:block;min-height:420px;text-align:left;background:var(--plum)}
+.cards.track li>div{position:absolute;inset:0;width:auto;height:auto;display:block}
+.cards.track li img{position:absolute;top:0;left:-9%;width:118%;max-width:none;height:100%;object-fit:cover;translate:var(--px,0) 0;border-radius:0;padding:0;background:none;aspect-ratio:auto}
+.cards.track li h3{position:absolute;left:14px;bottom:14px;max-width:calc(100% - 28px);flex:none;border:0;padding:12px 20px 14px;border-radius:26px 26px 26px 6px;background:var(--sun);color:var(--plum);font-size:clamp(1.15rem,2.6vw,1.7rem);line-height:1.15}
+.cards.track .c1 h3,.cards.track .c4 h3{background:var(--plum);color:var(--cream)}
+.cards.track .c2 h3,.cards.track .c5 h3{background:var(--coral);color:var(--plum)}
+.js .cards.track li{height:min(62svh,560px);min-height:0}
+@media (min-width:860px){.cards.track li{min-height:480px}}
+@media (prefers-reduced-motion:reduce){.cards.track li img{translate:none}}
+</style>
+<style>
+/* FAQ photo */
+.faqphoto{position:relative;container-type:inline-size;width:min(100%,300px);aspect-ratio:2/3;margin:28px 0 0;border-radius:36px 36px 36px 8px;overflow:hidden;background:#fff;box-shadow:10px 10px 0 var(--plum);rotate:-2deg}
+.faqphoto img{display:block;width:100%;height:100%;object-fit:cover}
+.phonescreen{position:absolute;left:34%;top:51%;width:30%;translate:-50% -50%;rotate:-5deg;display:grid;justify-items:center;gap:7cqw}
+.phonescreen svg{width:84%}
+.typing{display:flex;gap:2cqw}
+.typing i{width:2.6cqw;height:2.6cqw;border-radius:50%;background:var(--plum);animation:blink 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+.js .phonescreen svg{scale:0}
+.js .faqphoto.in .phonescreen svg{scale:1;transition:scale .7s cubic-bezier(.2,2.2,.4,1) .35s}
+@media (min-width:860px){#faq .side{top:90px}}
+@media (prefers-reduced-motion:reduce){.faqphoto{rotate:none}.js .phonescreen svg{scale:1}}
+</style>
+<script>
+// Fill these in before launch.
+const SIGNUP_URL = "";     // sign up page
+const PRIVACY_URL = "";    // Privacy Policy page
+const TERMS_URL = "";      // Terms page
+const FORM_ENDPOINT = "/api/contact";  // form service that forwards to info@taptheory.co
+const SIGNUP_ENDPOINT = "/api/signup"; // form service that receives sign-ups (leave empty to send by email)
+const EMAIL = "info@taptheory.co";
+
+const $ = s => document.querySelector(s);
+let timer;
+function note(text){
+  const n = $("#note"); n.textContent = text; n.hidden = false;
+  clearTimeout(timer); timer = setTimeout(() => n.hidden = true, 6000);
+}
+function wire(selector, url, message){
+  document.querySelectorAll(selector).forEach(a => {
+    if (url) a.href = url;
+    else a.addEventListener("click", e => { e.preventDefault(); note(message); });
+  });
+}
+document.querySelectorAll("[data-join]").forEach(a => {
+  if (SIGNUP_URL) a.href = SIGNUP_URL;
+  else a.addEventListener("click", e => { e.preventDefault(); openSignup(); });
+});
+wire('[data-page="privacy"]', PRIVACY_URL, "The Privacy Policy isn't published yet.");
+wire('[data-page="terms"]', TERMS_URL, "The Terms aren't published yet.");
+
+const menu = $("#menu"), nav = $("#nav");
+function setMenu(open){ nav.classList.toggle("open", open); menu.setAttribute("aria-expanded", open); }
+menu.addEventListener("click", () => setMenu(!nav.classList.contains("open")));
+document.addEventListener("keydown", e => { if (e.key === "Escape") setMenu(false); });
+
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  const id = a.getAttribute("href").slice(1);
+  if (!id) return;
+  a.addEventListener("click", e => {
+    e.preventDefault(); setMenu(false);
+    document.getElementById(id).scrollIntoView();
+  });
+});
+
+$("#form").addEventListener("submit", async e => {
+  e.preventDefault();
+  const form = e.target, status = $("#status"), data = new FormData(form);
+  if (FORM_ENDPOINT) {
+    status.textContent = "Sending…";
+    try {
+      const r = await fetch(FORM_ENDPOINT, { method:"POST", body:JSON.stringify(Object.fromEntries(data)), headers:{ "Content-Type":"application/json" } });
+      if (!r.ok) throw new Error();
+      form.reset(); status.textContent = "Message sent.";
+      return;
+    } catch { /* no server reachable: fall back to email below */ }
+  }
+  const body = data.get("message") + "\n\nFrom: " + data.get("name") + " (" + data.get("email") + ")";
+  location.href = "mailto:" + EMAIL + "?subject=" + encodeURIComponent("Website message from " + data.get("name")) + "&body=" + encodeURIComponent(body);
+  status.textContent = "Finish sending in your email app. If it didn't open, email " + EMAIL + ".";
+});
+
+// Shelf: tap a product, answer a sample question. Nothing is sent.
+const QUESTIONS = [["Your new drink is very sweet. What do you say?", ["Love it", "Too sweet", "Not sure yet"]], ["A new lotion leaves your skin sticky. Would you use it again?", ["Yes", "Maybe", "No"]], ["An app asks you to sign in before you can look around. How is that?", ["Fine by me", "A bit annoying", "I'd leave"]], ["The first level takes five tries. How does it feel?", ["Fun challenge", "Too hard", "I'd skip it"]], ["Checkout takes four screens. What do you think?", ["That's fine", "Too long", "I'd give up"]], ["A speaker sounds great but is hard to set up. Worth it?", ["Worth it", "Not really", "Depends on price"]]];
+const bubble = $(".bubble"), items = [...document.querySelectorAll(".item")];
+function say(text, choices){
+  bubble.innerHTML = "<p></p>";
+  bubble.firstChild.textContent = text;
+  if (choices) {
+    const row = document.createElement("div"); row.className = "choices";
+    choices.forEach(c => {
+      const b = document.createElement("button"); b.type = "button"; b.textContent = c;
+      b.onclick = () => say("“" + c + "”. Noted. That's the kind of honest answer brands need.");
+      row.append(b);
+    });
+    bubble.append(row);
+  }
+  bubble.classList.remove("pop"); void bubble.offsetWidth; bubble.classList.add("pop");
+}
+items.forEach(item => item.addEventListener("click", () => {
+  items.forEach(x => x.setAttribute("aria-pressed", x === item));
+  say(...QUESTIONS[item.dataset.i]);
+}));
+
+// Parallax and the About sentence that fills in as you scroll
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  document.documentElement.classList.add("js");
+  const lead = $(".lead");
+  lead.innerHTML = lead.textContent.split(" ").map(w => "<span>" + w + "</span>").join(" ");
+  const words = [...lead.children], art = [...document.querySelectorAll(".cards svg")];
+  const frame = () => {
+    const vh = innerHeight;
+    $(".big").style.translate = "0 " + scrollY * .25 + "px";
+    
+    art.forEach(el => {
+      const r = el.parentElement.getBoundingClientRect();
+      el.style.setProperty("--y", Math.max(0, Math.min(14, (r.top - vh * .45) * .05)) + "px");
+    });
+    const lit = (vh * .85 - lead.getBoundingClientRect().top) / (vh * .45) * words.length;
+    words.forEach((w, i) => w.classList.toggle("on", i < lit));
+  };
+  addEventListener("scroll", () => requestAnimationFrame(frame), { passive:true });
+  addEventListener("resize", frame);
+  frame();
+}
+// Entrance and sideways scroll
+if (document.documentElement.classList.contains("js")) {
+  const h1 = $(".hero h1");
+  h1.setAttribute("aria-label", "Your feedback. Better experiences.");
+  let n = 0;
+  const split = t => t.trim().split(" ").map(w => '<b aria-hidden="true" style="--d:' + (n++ * .13) + 's">' + w + "</b>").join(" ");
+  h1.innerHTML = "<span>" + split("Your feedback.") + "</span> " + split("Better experiences.");
+  items.forEach((el, i) => el.style.setProperty("--d", .5 + i * .12 + "s"));
+
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.classList.add("in"); }), { threshold:.15 });
+  document.querySelectorAll(".steps li,.why>div").forEach(el => io.observe(el));
+
+  const zone = $("#try"), track = $(".track"), panels = [...track.children];
+  const slide = () => {
+    const r = zone.getBoundingClientRect();
+    const p = Math.max(0, Math.min(1, (70 - r.top) / (r.height - innerHeight + 70)));
+    track.style.setProperty("--x", -p * Math.max(0, track.scrollWidth - innerWidth) + "px");
+    panels.forEach(li => {
+      const b = li.getBoundingClientRect();
+      const off = Math.max(-1, Math.min(1, (b.left + b.width / 2 - innerWidth / 2) / innerWidth));
+      li.style.setProperty("--tilt", off * 7 + "deg");
+      li.querySelector("img").style.setProperty("--px", off * 70 + "px");
+    });
+  };
+  addEventListener("scroll", () => requestAnimationFrame(slide), { passive:true });
+  addEventListener("resize", slide);
+  slide();
+}
+
+// FAQ chat
+document.querySelectorAll("#faq details").forEach(d => {
+  const dots = document.createElement("div"); dots.className = "dots"; dots.setAttribute("aria-hidden", "true");
+  dots.innerHTML = "<i></i><i></i><i></i>"; d.append(dots);
+  d.addEventListener("toggle", () => {
+    if (!d.open || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    d.classList.add("typing"); setTimeout(() => d.classList.remove("typing"), 700);
+  });
+});
+if (document.documentElement.classList.contains("js")) {
+  const seen = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.classList.add("in"); }), { threshold:.2 });
+  document.querySelectorAll("#faq details").forEach(d => seen.observe(d));
+}
+
+// About drift
+if (document.documentElement.classList.contains("js")) {
+  const drifters = [...document.querySelectorAll("[data-drift]")];
+  const drift = () => drifters.forEach(el => {
+    const r = el.closest("section").getBoundingClientRect();
+    const y = (innerHeight / 2 - r.top) * el.dataset.drift;
+    if (el.classList.contains("ghost")) el.style.translate = "0 " + y + "px";
+    else el.style.setProperty("--dy", y + "px");
+  });
+  addEventListener("scroll", () => requestAnimationFrame(drift), { passive:true });
+  addEventListener("resize", drift);
+  drift();
+}
+
+// Sign up
+const dlg = $("#signup"), sgf = $("#sgform");
+const steps = [...sgf.querySelectorAll("fieldset")];
+let step = 1;
+function openSignup(){
+  if (!$("#sgdone").hidden) resetSignup();
+  show(step);
+  dlg.showModal ? dlg.showModal() : dlg.setAttribute("open", "");
+  setTimeout(() => sgf.elements.name.focus(), 60);
+}
+function resetSignup(){ sgf.reset(); sgf.hidden = false; $("#sgdone").hidden = true; $("#sgstatus").textContent = ""; step = 1; }
+function show(n){
+  step = n;
+  steps.forEach((f, i) => f.hidden = i + 1 !== n);
+  dlg.querySelectorAll(".sg-prog i").forEach((b, i) => b.classList.toggle("on", i < n));
+  $("#sgcount").textContent = "Step " + n + " of 3";
+  $("#sgback").hidden = n === 1;
+  $("#sgnext").textContent = n === 3 ? "Join now" : "Next";
+  $("#sgstatus").textContent = "";
+}
+function err(id, msg, input){
+  $("#e-" + id).textContent = msg;
+  if (input) msg ? input.setAttribute("aria-invalid", "true") : input.removeAttribute("aria-invalid");
+  return !msg;
+}
+function valid(n){
+  const f = sgf.elements;
+  if (n === 1) {
+    const a = err("name", f.name.value.trim() ? "" : "Enter your name.", f.name);
+    const b = err("email", /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email.value.trim()) ? "" : "Enter an email address like name@example.com.", f.email);
+    const c = err("region", f.region.value.trim() ? "" : "Tell us your country and province or state.", f.region);
+    if (!a) f.name.focus(); else if (!b) f.email.focus(); else if (!c) f.region.focus();
+    return a && b && c;
+  }
+  if (n === 2) return err("interest", sgf.querySelector('[name=interest]:checked') ? "" : "Pick at least one.");
+  const a = err("age", f.age.checked ? "" : "Confirm your age to join.");
+  const b = err("terms", f.terms.checked ? "" : "Agree to the Privacy Policy and Terms to join.");
+  return a && b;
+}
+sgf.querySelectorAll("input").forEach(i => i.addEventListener("input", () => {
+  if (i.name === "interest") err("interest", "");
+  else if (i.name && $("#e-" + i.name)) err(i.name, "", i);
+}));
+$("#sgback").addEventListener("click", () => { show(step - 1); $("#sg-h" + step).focus(); });
+sgf.addEventListener("submit", async e => {
+  e.preventDefault();
+  if (!valid(step)) return;
+  if (step < 3) { show(step + 1); $("#sg-h" + step).focus(); return; }
+  const f = sgf.elements, data = new FormData(sgf);
+  const name = f.name.value.trim(), email = f.email.value.trim();
+  const interests = data.getAll("interest").join(", ");
+  if (SIGNUP_ENDPOINT) {
+    $("#sgstatus").textContent = "Sending…";
+    try {
+      const payload = { name, email, region:f.region.value.trim(), interests:data.getAll("interest"), mode:data.get("mode"), age:!!data.get("age"), terms:!!data.get("terms"), website:data.get("website") || "" };
+      const r = await fetch(SIGNUP_ENDPOINT, { method:"POST", body:JSON.stringify(payload), headers:{ "Content-Type":"application/json" } });
+      if (!r.ok) throw new Error();
+      return done("You're in, " + name.split(" ")[0] + ".", "We are opening up by region. We will email " + email + " when surveys are ready for you.");
+    } catch { $("#sgstatus").textContent = ""; /* no server reachable: fall back to email below */ }
+  }
+  const body = ["Name: " + name, "Email: " + email, "Where I live: " + f.region.value.trim(), "I want to try: " + interests, "How I like to test: " + data.get("mode"), "I confirm I am the legal age of majority where I live and I agree to the Privacy Policy and Terms."].join("\n");
+  location.href = "mailto:" + EMAIL + "?subject=" + encodeURIComponent("Sign up: " + name) + "&body=" + encodeURIComponent(body);
+  done("One more step.", "Your email app should have opened with your details. Send that email to finish signing up. If it didn't open, email " + EMAIL + " with your name, region and what you want to try.");
+});
+function done(title, text){
+  sgf.hidden = true; $("#sgdone-h").textContent = title; $("#sgdone-p").textContent = text;
+  $("#sgdone").hidden = false; $("#sgdone").focus();
+  dlg.querySelectorAll(".sg-prog i").forEach(b => b.classList.add("on")); $("#sgcount").textContent = "Done";
+}
+$(".sg-close").addEventListener("click", () => dlg.close());
+$("#sgfinish").addEventListener("click", () => dlg.close());
+dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+dlg.querySelectorAll("[data-sg]").forEach(a => {
+  const url = a.dataset.sg === "privacy" ? PRIVACY_URL : TERMS_URL;
+  if (url) { a.href = url; a.target = "_blank"; }
+  else a.addEventListener("click", e => { e.preventDefault(); $("#sgstatus").textContent = "That page isn't published yet."; });
+});
+
+// FAQ photo
+{
+  const fp = document.querySelector(".faqphoto");
+  new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { fp.classList.add("in"); o.disconnect(); } }), { threshold:.3 }).observe(fp);
+}
+</script>
+</body>
+</html>
