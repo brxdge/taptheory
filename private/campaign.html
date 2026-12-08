@@ -7,173 +7,465 @@
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#3B1F5E">
 <title>Tap Theory x Jackpot City study</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 52 52'%3E%3Cpath d='M8 8h36a6 6 0 0 1 6 6v20a6 6 0 0 1-6 6H26l-10 9v-9H8a6 6 0 0 1-6-6V14a6 6 0 0 1 6-6z' fill='%23FF6B57'/%3E%3Ccircle cx='26' cy='24' r='7' fill='%23FFF4E8'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap">
 <style>
-:root{--plum:#3B1F5E;--plum2:#5A3A80;--coral:#FF6B57;--cream:#FFF4E8;--sun:#FFC24B;--white:#FFF;--line:rgba(59,31,94,.18);--soft:rgba(59,31,94,.07);--coralsoft:#FFE3DC;color-scheme:light}
+:root{
+  --plum:#3B1F5E;--plum-d:#2A1248;--plum2:#5A3A80;--coral:#FF6B57;--cream:#FFF4E8;--sun:#FFC24B;--white:#FFF;
+  --mute:#6F5A86;--line:rgba(59,31,94,.16);--line2:rgba(59,31,94,.34);--soft:rgba(59,31,94,.06);
+  --coralsoft:#FFE3DC;--field:#FFFAF4;--err:#B3261E;--r:26px;
+  --shadow:0 1px 2px rgba(59,31,94,.06),0 22px 44px -28px rgba(59,31,94,.38);
+  --ease:cubic-bezier(.2,.8,.2,1);
+  color-scheme:light
+}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-padding-top:16px}
-body{background:var(--cream);color:var(--plum);font:400 1.0625rem/1.6 "DM Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased;min-height:100dvh}
-h1,h2,h3{font-weight:700;letter-spacing:-.025em;line-height:1.08}
-a{color:inherit}
+html{scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{background:var(--cream);color:var(--plum);font:400 1.0625rem/1.6 "DM Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased;min-height:100dvh;overflow-x:clip}
+body.lock{overflow:hidden}
+h1,h2,h3{font-weight:500;letter-spacing:-.03em;line-height:1.05;text-wrap:balance}
+p{text-wrap:pretty}
+a{color:inherit;text-decoration-color:var(--coral);text-decoration-thickness:2px;text-underline-offset:3px}
 button,input,select,textarea{font:inherit;color:inherit}
-:focus-visible{outline:3px solid var(--coral);outline-offset:3px;border-radius:6px}
+:focus-visible{outline:3px solid var(--coral);outline-offset:3px;border-radius:8px}
 [hidden]{display:none!important}
-.wrap{max-width:760px;margin:0 auto;padding:0 18px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.ic{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
-/* top + hero */
-.bar{background:var(--plum);color:var(--cream);padding:14px 0}
-.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px}
+/* ---------- sticky top bar + progress ---------- */
+.top{position:sticky;top:0;z-index:50;background:rgba(59,31,94,.94);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:var(--cream)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:58px}
 .logo{display:inline-flex;align-items:center;gap:8px;font-weight:500;font-size:1.35rem;letter-spacing:-.02em;text-decoration:none}
 .logo svg{width:32px;height:32px}.logo b{font-weight:500;color:var(--coral)}
-.bar small{font-size:.85rem;opacity:.75}
-.hero{background:var(--plum);color:var(--cream);padding:18px 0 54px;position:relative;overflow:hidden}
-.hero h1{font-size:clamp(2.1rem,8.2vw,3.5rem);max-width:13ch;margin-bottom:16px}
-.hero p{max-width:34ch;opacity:.9;font-size:1.1rem}
-.hero .bub{position:absolute;right:-30px;bottom:-34px;width:min(46vw,260px);opacity:.95}
-.hero .bub .d{transform-box:fill-box;transform-origin:center;animation:pop .5s cubic-bezier(.3,1.6,.5,1) both}
-.hero .bub .d:nth-of-type(2){animation-delay:.18s}.hero .bub .d:nth-of-type(3){animation-delay:.36s}
+.top-r{display:flex;align-items:center;gap:14px}
+.tag{display:none;align-items:center;gap:7px;font-size:.88rem;opacity:.78}
+.tag .ic{width:16px;height:16px}
+.pill{display:inline-flex;align-items:center;background:rgba(255,244,232,.12);border:1px solid rgba(255,244,232,.22);border-radius:99px;padding:6px 14px;font-weight:500;font-size:.86rem;white-space:nowrap}
+.pill .pb{margin-left:.4em}
+.meter{height:3px;background:rgba(255,244,232,.14)}
+.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--coral),var(--sun));border-radius:0 3px 3px 0;transition:width .7s var(--ease)}
+
+/* ---------- hero ---------- */
+.hero{position:relative;overflow:hidden;color:var(--cream);padding:30px 0 124px;
+  background:radial-gradient(60% 90% at 88% 0%,rgba(138,92,196,.5),transparent 62%),radial-gradient(45% 70% at 0% 100%,rgba(255,107,87,.2),transparent 70%),var(--plum)}
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(rgba(255,244,232,.11) 1.5px,transparent 1.7px);background-size:26px 26px;-webkit-mask-image:linear-gradient(180deg,#000,transparent 80%);mask-image:linear-gradient(180deg,#000,transparent 80%)}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:34px;background:var(--cream);border-radius:34px 34px 0 0}
+.hero-in{position:relative;z-index:1}
+.collab{display:inline-flex;align-items:center;gap:9px;font-weight:700;font-size:.92rem;color:var(--sun);background:rgba(255,194,75,.12);border:1px solid rgba(255,194,75,.35);border-radius:99px;padding:6px 14px 6px 10px;margin-bottom:20px}
+.collab i{width:8px;height:8px;border-radius:50%;background:var(--sun);box-shadow:0 0 0 4px rgba(255,194,75,.25)}
+.collab .x{opacity:.7;font-weight:500}
+.hero h1{font-size:clamp(2.4rem,10.6vw,4.7rem);line-height:1;letter-spacing:-.038em;max-width:12ch;margin-bottom:20px}
+.hero h1 .hl{color:var(--sun);white-space:nowrap;text-decoration:underline wavy var(--coral);text-decoration-thickness:.07em;text-underline-offset:.16em;text-decoration-skip-ink:none}
+.sub{font-size:clamp(1rem,2.8vw,1.2rem);line-height:1.55;max-width:33rem;opacity:.93}
+.facts{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:20px;max-width:28rem}
+.facts li{display:flex;align-items:center;gap:9px;font-size:.8rem;font-weight:500;line-height:1.2;background:rgba(255,244,232,.09);border:1px solid rgba(255,244,232,.16);border-radius:12px;padding:8px 10px}
+.facts .ic{width:16px;height:16px;color:var(--sun)}
+
+/* hero art: faint watermark on phones, full composition on desktop */
+.hero-art{position:absolute;right:-38px;top:4px;width:150px;opacity:.2;pointer-events:none}
+.hero-art .q,.hero-art .tagp{display:none}
+.hero-art .bub{display:block;width:100%}
+.hero-art .d{transform-box:fill-box;transform-origin:center;animation:pop .5s cubic-bezier(.3,1.6,.5,1) both,typing 1.7s ease-in-out 1.2s infinite}
+.hero-art .d:nth-of-type(2){animation-delay:.18s,1.35s}.hero-art .d:nth-of-type(3){animation-delay:.36s,1.5s}
 @keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
-.collab{font-weight:700;font-size:.95rem;margin-bottom:14px;color:var(--sun)}
+@keyframes typing{0%,55%,100%{transform:translateY(0)}28%{transform:translateY(-10px)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes floatr{0%,100%{transform:rotate(-4deg) translateY(0)}50%{transform:rotate(-4deg) translateY(-8px)}}
+.q{background:var(--cream);color:var(--plum);border-radius:22px 22px 22px 6px;padding:16px 18px 18px;font-weight:500;font-size:1.02rem;line-height:1.3;box-shadow:0 20px 40px -16px rgba(0,0,0,.55);animation:float 6.5s ease-in-out infinite}
+.rate{display:flex;gap:6px;margin-top:12px}
+.rate i{display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:var(--soft);font-style:normal;font-weight:700;font-size:.85rem}
+.rate i.on{background:var(--coral)}
+.tagp{background:var(--sun);color:var(--plum);font-weight:700;font-size:.95rem;border-radius:99px;padding:10px 18px;box-shadow:0 14px 28px -14px rgba(0,0,0,.6);animation:floatr 7.5s ease-in-out infinite}
 
-/* stepper */
-.steps{display:flex;gap:6px;margin:-26px 0 26px;position:relative;z-index:2}
-.st{flex:1;background:var(--white);border:2px solid var(--line);border-radius:16px;padding:9px 6px 8px;text-align:center;font-size:.8rem;font-weight:700;line-height:1.2;color:rgba(59,31,94,.55)}
-.st i{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--soft);margin:0 auto 4px;font-style:normal;font-size:.8rem}
-.st.on{border-color:var(--plum);color:var(--plum)}
-.st.on i{background:var(--coral);color:var(--white)}
+/* ---------- layout ---------- */
+.layout{position:relative;z-index:2;max-width:780px;margin:0 auto;padding:0 18px 90px}
+.side{margin:-88px 0 26px}
+.stepcard{background:var(--white);border:1.5px solid rgba(59,31,94,.1);border-radius:var(--r);padding:18px 10px 14px;box-shadow:var(--shadow);scroll-margin-top:76px}
+.content{scroll-margin-top:84px;min-width:0}
+.sidehelp{display:none}
+
+/* stepper: horizontal on phones, vertical timeline on desktop */
+.steps{list-style:none;display:grid;grid-template-columns:repeat(4,1fr)}
+.st{position:relative;display:flex;flex-direction:column;align-items:center;gap:7px;text-align:center;color:var(--mute);font-size:.82rem;font-weight:700;line-height:1.2}
+.st i{position:relative;z-index:1;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--white);border:2.5px solid var(--line2);font-style:normal;font-size:.88rem;color:var(--mute);transition:background .3s,border-color .3s,color .3s,transform .3s}
+.st small{display:none;font-weight:400;font-size:.88rem;color:var(--mute)}
+.st:not(:last-child)::after{content:"";position:absolute;top:16px;left:calc(50% + 24px);right:calc(-50% + 24px);height:3px;border-radius:2px;background:var(--line);transition:background .4s}
+.st.on{color:var(--plum)}
+.st.on i{background:var(--coral);border-color:var(--plum);color:var(--plum);box-shadow:0 0 0 5px rgba(255,107,87,.22)}
 .st.ok{color:var(--plum)}
-.st.ok i{background:var(--plum);color:var(--cream)}
+.st.ok i{background:var(--plum);border-color:var(--plum);color:var(--cream)}
+.st.ok::after{background:var(--plum)}
 
-/* panels */
-main{padding-bottom:70px}
-.panel h2{font-size:clamp(1.7rem,6vw,2.3rem);margin-bottom:10px}
-.lead{max-width:56ch;margin-bottom:26px;opacity:.9}
-fieldset{border:0;border-top:2px solid var(--plum);padding:18px 0 26px;min-width:0}
-legend{display:flex;gap:12px;align-items:baseline;font-weight:700;font-size:1.12rem;line-height:1.3;padding:0 0 0;margin-bottom:6px;float:left;width:100%}
+/* ---------- panels + headings ---------- */
+.panel:not([hidden]){animation:rise .55s var(--ease) both}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+.ph{margin-bottom:24px}
+.kicker{display:inline-flex;align-items:center;gap:8px;padding:5px 13px;border-radius:99px;background:var(--coralsoft);font-weight:700;font-size:.74rem;letter-spacing:.07em;text-transform:uppercase;margin-bottom:14px}
+.panel h2{font-size:clamp(2.1rem,7vw,3.3rem);letter-spacing:-.032em;line-height:1.02;margin-bottom:12px;outline:none}
+.lead{max-width:56ch;opacity:.9}
+.idchip{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:6px 14px;border-radius:99px;background:var(--white);border:1.5px solid var(--line);font-size:.85rem;font-weight:500}
+.idchip b{letter-spacing:.05em;font-weight:700}
+
+/* ---------- question cards ---------- */
+.card,fieldset{background:var(--white);border:1.5px solid rgba(59,31,94,.1);border-radius:var(--r);box-shadow:var(--shadow)}
+.card{padding:24px 20px;margin-bottom:16px}
+fieldset{min-width:0;padding:24px 20px 24px;margin:0 0 16px;transition:border-color .25s,box-shadow .25s}
+fieldset.flat{background:none;border:0;box-shadow:none;padding:0 0 16px;margin:0;border-radius:0}
+legend{display:flex;gap:12px;align-items:flex-start;font-weight:700;font-size:1.1rem;line-height:1.32;margin-bottom:6px;float:left;width:100%}
 legend+*{clear:both}
-legend .n{flex:none;display:inline-grid;place-items:center;min-width:30px;height:30px;border-radius:50%;background:var(--coral);color:var(--white);font-size:.85rem}
-.hint{font-size:.95rem;opacity:.75;margin:0 0 12px 42px}
-.fld{margin-left:42px}
-@media (max-width:560px){.hint,.fld{margin-left:0}}
-.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-@media (max-width:560px){.g2{grid-template-columns:1fr}}
+legend .n{position:relative;flex:none;display:inline-grid;place-items:center;width:32px;height:32px;margin-top:-2px;border-radius:50%;background:var(--coral);color:var(--plum);font-size:.88rem}
+legend .n .ic{width:17px;height:17px}
+legend .n::after{content:"";position:absolute;inset:0;border-radius:50%;opacity:0;transform:scale(.4);transition:opacity .25s,transform .35s cubic-bezier(.3,1.6,.5,1);background:var(--plum) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFF4E8' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/17px no-repeat}
+fieldset.done legend .n::after{opacity:1;transform:none}
+.hint{font-size:.95rem;color:var(--mute);margin:0 0 14px}
+.fld{margin-top:12px}
+.err{display:none;align-items:center;gap:8px;color:var(--err);font-weight:700;font-size:.92rem;margin-top:12px}
+.err::before{content:"!";flex:none;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--err);color:#fff;font-size:.78rem}
+fieldset.bad{border-color:var(--coral);box-shadow:0 0 0 4px rgba(255,107,87,.18),var(--shadow);animation:shake .4s}
+fieldset.bad .err{display:flex}
+@keyframes shake{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
+.g2{display:grid;grid-template-columns:1fr;gap:16px;margin-top:16px}
 label.f{display:block;font-size:.9rem;font-weight:700}
-label.f span.o{font-weight:400;opacity:.7}
-input[type=text],input[type=email],input[type=tel],select,textarea{display:block;width:100%;margin-top:5px;padding:13px 14px;font-size:16px;font-weight:400;border:2px solid var(--line);border-radius:14px;background:var(--white);outline:none;transition:border-color .15s}
-input:focus,select:focus,textarea:focus{border-color:var(--plum)}
-textarea{min-height:104px;resize:vertical}
-select{appearance:none;-webkit-appearance:none;padding-right:42px;font-weight:500;background:var(--white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' stroke='%23FF6B57' stroke-width='2.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 15px center}
-.opt{display:flex;gap:12px;align-items:center;padding:13px 15px;border:2px solid var(--line);border-radius:14px;margin-bottom:8px;cursor:pointer;background:var(--white);transition:border-color .15s,background .15s;font-size:1rem;line-height:1.35}
-.opt:hover{border-color:var(--plum2)}
-.opt input{accent-color:var(--coral);width:20px;height:20px;flex:none}
-.opt:has(input:checked){border-color:var(--coral);background:var(--coralsoft)}
-.opt input[type=text]{margin:0;padding:4px 2px;border:0;border-bottom:2px solid var(--line);border-radius:0;background:transparent;flex:1;min-width:0}
-.chips{display:flex;flex-wrap:wrap;gap:8px}.chips .opt{margin:0}
-.note{font-size:.95rem;background:var(--sun);border-radius:14px;padding:12px 15px;margin-top:10px;font-weight:500}
-.help{display:flex;gap:10px;background:var(--soft);border-radius:14px;padding:12px 15px;margin-top:12px;font-size:.93rem}
-.err{display:none;color:#B3261E;font-weight:700;font-size:.92rem;margin:8px 0 0 42px}
-@media (max-width:560px){.err{margin-left:0}}
-fieldset.bad .err{display:block}
-fieldset.bad{background:linear-gradient(90deg,rgba(255,107,87,.12),transparent 70%)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:54px;padding:0 28px;border:0;border-radius:999px;background:var(--coral);color:var(--plum);font-weight:700;font-size:1.05rem;cursor:pointer;text-decoration:none;transition:transform .15s}
-.btn:hover{transform:translateY(-2px)}.btn:active{transform:none}
-.btn[disabled]{opacity:.6;cursor:wait}
-.btn.ghost{background:transparent;border:2px solid var(--plum)}
-.btn.full{width:100%}
-.status{margin-top:12px;font-weight:700;min-height:1.4em}
-.status.bad{color:#B3261E}
-.link{background:none;border:0;padding:0;text-decoration:underline;cursor:pointer;font-weight:500}
+label.f span.o{font-weight:400;color:var(--mute)}
+.sm{display:block;font-weight:400;font-size:.82rem;color:var(--mute);margin-top:5px}
 
-/* instructions */
-ol.how{list-style:none;counter-reset:s;margin:0 0 22px}
-ol.how li{counter-increment:s;position:relative;padding:0 0 22px 58px}
-ol.how li::before{content:counter(s);position:absolute;left:0;top:-2px;width:40px;height:40px;border-radius:14px 14px 14px 4px;background:var(--plum);color:var(--cream);display:grid;place-items:center;font-weight:700}
-ol.how li::after{content:"";position:absolute;left:19px;top:42px;bottom:4px;width:2px;background:var(--line)}
+/* form controls */
+input[type=text],input[type=email],input[type=tel],select,textarea{display:block;width:100%;margin-top:6px;padding:14px 16px;font-size:16px;font-weight:400;border:2px solid var(--line);border-radius:16px;background:var(--field);outline:none;transition:border-color .15s,box-shadow .15s,background .15s}
+input[type=text]:hover,input[type=email]:hover,input[type=tel]:hover,select:hover,textarea:hover{border-color:var(--line2)}
+input[type=text]:focus,input[type=email]:focus,input[type=tel]:focus,select:focus,textarea:focus{border-color:var(--plum);background:var(--white);box-shadow:0 0 0 4px rgba(255,107,87,.28)}
+::placeholder{color:#8D7BA3;opacity:1}
+textarea{min-height:112px;resize:vertical;line-height:1.5}
+select{appearance:none;-webkit-appearance:none;padding-right:46px;font-weight:500;cursor:pointer;background:var(--field) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' stroke='%23FF6B57' stroke-width='2.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 18px center}
+.opt{position:relative;display:flex;gap:14px;align-items:center;padding:14px 16px;border:2px solid var(--line);border-radius:18px;margin-bottom:10px;cursor:pointer;background:var(--field);font-size:1rem;line-height:1.35;transition:border-color .15s,background .15s,box-shadow .15s}
+.opt:last-child{margin-bottom:0}
+.opt:hover{border-color:var(--plum2);background:var(--white)}
+.opt input[type=radio],.opt input[type=checkbox]{appearance:none;-webkit-appearance:none;flex:none;display:grid;place-content:center;width:24px;height:24px;margin:0;border:2px solid var(--plum2);background:var(--white);cursor:pointer;transition:background .15s,border-color .15s}
+.opt input[type=radio]{border-radius:50%}
+.opt input[type=checkbox]{border-radius:8px}
+.opt input[type=radio]::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--plum);transform:scale(0);transition:transform .18s cubic-bezier(.3,1.6,.5,1)}
+.opt input[type=checkbox]::before{content:"";width:13px;height:13px;background:var(--plum);transform:scale(0);transition:transform .18s cubic-bezier(.3,1.6,.5,1);clip-path:polygon(14% 44%,0 62%,40% 100%,100% 18%,84% 0,40% 64%)}
+.opt input:checked{background:var(--coral);border-color:var(--plum)}
+.opt input:checked::before{transform:scale(1)}
+.opt:has(input:checked){border-color:var(--plum);background:var(--coralsoft);box-shadow:0 3px 0 var(--plum)}
+.opt:has(input:focus-visible){outline:3px solid var(--coral);outline-offset:3px}
+.opt:has(input:disabled){opacity:.5;cursor:not-allowed;background:var(--soft)}
+.opt:has(input:disabled):hover{border-color:var(--line)}
+.opt input:focus-visible{outline:none}
+.opt input[type=text]{margin:0;padding:6px 4px;border:0;border-bottom:2px solid var(--line);border-radius:0;background:transparent;flex:1;min-width:0;box-shadow:none}
+.opt input[type=text]:focus{box-shadow:none;border-color:var(--plum);background:transparent}
+.chips{display:flex;flex-wrap:wrap;gap:10px}.chips .opt{margin:0}
+.cols2 .opt{margin-bottom:10px}
+.seg5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.seg{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:12px 2px 10px;min-height:76px;border:2px solid var(--line);border-radius:16px;background:var(--field);cursor:pointer;text-align:center;font-size:.72rem;font-weight:500;line-height:1.2;color:var(--mute);transition:border-color .15s,background .15s,box-shadow .15s}
+.seg b{font-size:1.4rem;font-weight:700;line-height:1.1;color:var(--plum)}
+.seg input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.seg:hover{border-color:var(--plum2);background:var(--white)}
+.seg:has(input:checked){border-color:var(--plum);background:var(--coral);color:var(--plum);box-shadow:0 3px 0 var(--plum)}
+.seg:has(input:focus-visible){outline:3px solid var(--plum);outline-offset:3px}
+
+/* callouts */
+.note{display:flex;gap:10px;align-items:flex-start;font-size:.95rem;font-weight:500;background:var(--sun);border-radius:16px;padding:13px 16px;margin-top:12px}
+.note::before{content:"i";flex:none;display:grid;place-items:center;width:22px;height:22px;margin-top:1px;border-radius:50%;background:var(--plum);color:var(--sun);font:italic 700 .85rem Georgia,serif}
+.consent{margin:4px 0 14px;padding:14px 16px;border-radius:16px;background:var(--soft);border-left:4px solid var(--coral);font-size:.95rem;line-height:1.5;color:var(--plum)}
+.consent.empty{color:var(--mute);border-left-color:var(--line2)}
+.help{display:flex;gap:12px;align-items:flex-start;background:var(--white);border:1.5px solid var(--line);border-radius:20px;padding:15px 16px;margin-top:14px;font-size:.93rem;line-height:1.5}
+.help .hi{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:var(--coralsoft)}
+.help a{font-weight:700}
+.banner{display:flex;align-items:center;gap:12px;background:var(--plum);color:var(--cream);border-radius:20px;padding:14px 18px;margin-bottom:18px;font-weight:500;animation:rise .6s var(--ease) both}
+.banner .ic{color:var(--sun);width:24px;height:24px}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 30px;text-align:center;line-height:1.2;border:2px solid var(--plum);border-radius:999px;background:var(--coral);color:var(--plum);font-weight:700;font-size:1.05rem;cursor:pointer;text-decoration:none;transition:transform .18s var(--ease),box-shadow .18s var(--ease)}
+.btn .ic{width:20px;height:20px;stroke-width:2.4}
+@media (hover:hover){.btn:hover{transform:translateY(-3px);box-shadow:0 5px 0 var(--plum)}}
+.btn:active{transform:none;box-shadow:none}
+.btn[disabled]{opacity:.7;cursor:wait;transform:none;box-shadow:none}
+.btn.loading::after{content:"";width:18px;height:18px;border-radius:50%;border:3px solid rgba(59,31,94,.25);border-top-color:var(--plum);animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.btn.ghost{background:transparent}
+.btn.full{width:100%}
+.btn.jc{margin-bottom:18px}
+.status{margin-top:14px;font-weight:700;min-height:1.4em}
+.status.bad{color:var(--err)}
+.status:empty{min-height:0;margin-top:0}
+.link{background:none;border:0;padding:0;text-decoration:underline;text-decoration-color:var(--coral);text-decoration-thickness:2px;text-underline-offset:3px;cursor:pointer;font-weight:500}
+.submit{padding:22px 20px 24px}
+.submit .opt{margin-bottom:12px}
+
+/* step checklist */
+.card-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:4px}
+.card-h h3{font-size:1.45rem;letter-spacing:-.03em}
+.tickcount{font-size:.85rem;font-weight:700;color:var(--mute);white-space:nowrap}
+ol.how{list-style:none;margin:18px 0 0}
+ol.how li{position:relative;display:flex;gap:16px;padding-bottom:22px}
+ol.how li:last-child{padding-bottom:0}
+ol.how li::after{content:"";position:absolute;left:21px;top:50px;bottom:4px;width:3px;border-radius:2px;background:var(--line)}
 ol.how li:last-child::after{display:none}
-ol.how h3{font-size:1.15rem;margin-bottom:4px;letter-spacing:-.01em}
-.proof{background:var(--white);border:2px solid var(--plum);border-radius:24px;padding:22px 20px;margin-top:8px}
-.proof h3{font-size:1.4rem;margin-bottom:6px}
-.drop{display:block;border:2px dashed var(--plum2);border-radius:16px;padding:20px;text-align:center;cursor:pointer;font-weight:700;background:var(--cream)}
+ol.how li.on::after{background:var(--plum)}
+.tick{position:relative;flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:16px 16px 16px 5px;border:2px solid var(--plum);background:var(--cream);font-weight:700;font-size:1.02rem;cursor:pointer;transition:background .2s,color .2s,transform .2s}
+.tick .ic{display:none;stroke-width:3}
+.tick:hover{background:var(--coralsoft)}
+.on .tick{background:var(--plum);color:var(--cream)}
+.on .tick .num{display:none}.on .tick .ic{display:block}
+ol.how h3{font-size:1.18rem;font-weight:700;letter-spacing:-.015em;line-height:1.2;margin:2px 0 4px}
+ol.how p{opacity:.88;font-size:1rem}
+ol.how li.on h3{text-decoration:line-through;text-decoration-color:var(--coral);text-decoration-thickness:2px}
+
+/* proof upload */
+.proof{padding:24px 20px}
+.proof .ph2{display:flex;gap:14px;align-items:center;margin-bottom:10px}
+.proof .ph2 .hi{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:15px;background:var(--coral)}
+.proof h3{font-size:1.5rem;letter-spacing:-.03em}
+.proof .hint{margin:0 0 18px}
+.drop{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;border:2px dashed var(--plum2);border-radius:20px;padding:26px 18px;text-align:center;cursor:pointer;font-weight:700;background:var(--cream);transition:background .2s,border-color .2s,transform .2s}
+.drop:hover,.drop.over{background:var(--coralsoft);border-color:var(--plum)}
+.drop.over{transform:scale(1.01)}
 .drop input{position:absolute;opacity:0;width:1px;height:1px}
 .drop:focus-within{outline:3px solid var(--coral);outline-offset:3px}
+.drop .up{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--plum);color:var(--cream);margin-bottom:6px}
+.drop .ds{font-weight:400;font-size:.92rem;color:var(--mute)}
+.shotcount{margin-top:12px;font-size:.9rem;font-weight:500;color:var(--mute)}
+.shotcount.ok{color:var(--plum)}
 .thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px;margin-top:12px}
-.thumbs div{position:relative;aspect-ratio:3/4;border-radius:12px;overflow:hidden;background:var(--soft)}
-.thumbs img{width:100%;height:100%;object-fit:cover;display:block}
-.thumbs button{position:absolute;top:5px;right:5px;width:30px;height:30px;border-radius:50%;border:0;background:var(--plum);color:var(--cream);font-weight:700;cursor:pointer}
+.thumbs:empty{display:none}
+.th{position:relative;aspect-ratio:3/4;border-radius:14px;overflow:hidden;background:var(--soft);border:2px solid var(--line);animation:rise .4s var(--ease) both}
+.th img{width:100%;height:100%;object-fit:cover;display:block}
+.th .num{position:absolute;left:6px;bottom:6px;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--cream);font-size:.78rem;font-weight:700}
+.th button{position:absolute;top:6px;right:6px;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:0;background:var(--plum);color:var(--cream);font-weight:700;cursor:pointer}
 
-/* rating grid */
-.legend2{font-size:.85rem;opacity:.75;margin-bottom:8px}
-table.scale{width:100%;border-collapse:collapse;font-size:.95rem}
-.scale th{font-size:.8rem;font-weight:700;padding:6px 3px;text-align:center}
+/* rating grids */
+.legend2{display:block;width:fit-content;max-width:100%;font-size:.84rem;font-weight:500;line-height:1.4;color:var(--mute);background:var(--soft);border-radius:14px;padding:6px 14px;margin-bottom:12px}
+table.scale{width:100%;border-collapse:separate;border-spacing:0;font-size:.97rem}
+.scale th{font-size:.8rem;font-weight:700;padding:0 3px 10px;text-align:center;color:var(--mute)}
 .scale th:first-child{text-align:left}
-.scale td{padding:11px 3px;border-top:1px solid var(--line);text-align:center}
-.scale td:first-child{text-align:left;padding-right:10px}
-.scale input{accent-color:var(--coral);width:20px;height:20px;cursor:pointer}
-@media (max-width:560px){.scale thead{display:none}.scale tr{display:block;padding:12px 0;border-top:1px solid var(--line)}.scale td{display:inline-block;border:0;padding:4px 7px}.scale td:first-child{display:block;padding:0 0 6px;font-weight:500}.scale td[data-l]::after{content:attr(data-l);display:block;font-size:.72rem;opacity:.7}}
+.scale td{padding:8px 3px;border-top:1px solid var(--line);text-align:center}
+.scale td:first-child{text-align:left;padding-right:14px;font-weight:500;line-height:1.35}
+.scale td:not(:first-child){width:54px}
+.scale td.ends{display:none}
+.scale tbody tr:hover td{background:rgba(255,107,87,.05)}
+.pt{display:block;position:relative}
+.pt input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.pt span{display:grid;place-items:center;height:44px;border-radius:14px;border:2px solid var(--line);background:var(--field);font-weight:700;color:var(--plum);transition:background .15s,border-color .15s,box-shadow .15s}
+.pt:hover span{border-color:var(--plum2);background:var(--white)}
+.pt input:checked+span{background:var(--coral);border-color:var(--plum);box-shadow:0 3px 0 var(--plum)}
+.pt input:focus-visible+span{outline:3px solid var(--plum);outline-offset:2px}
+.pt span b{font-weight:inherit}.pt span b.m{display:none}
+.pt span b.d{font-size:.8rem}
 
-/* done */
-.big{width:96px;height:84px;margin-bottom:18px}
-.idbox{display:inline-block;background:var(--plum);color:var(--cream);border-radius:14px;padding:8px 16px;font-weight:700;letter-spacing:.04em;margin:6px 0 20px}
+/* done + out */
+.celebrate{position:relative;display:grid;place-items:center;width:132px;height:116px;margin:0 0 20px}
+.celebrate svg{width:112px;height:auto;animation:pop .6s cubic-bezier(.3,1.6,.5,1) both}
+#confetti{position:absolute;left:50%;top:44%;width:0;height:0;pointer-events:none}
+#confetti i{position:absolute;left:-5px;top:-5px;width:10px;height:14px;border-radius:3px;background:var(--c);opacity:0;animation:burst 1s var(--ease) var(--dl) forwards}
+@keyframes burst{0%{opacity:1;transform:translate(0,0) rotate(0) scale(.4)}70%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(1)}}
+.ticket{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;background:var(--plum);color:var(--cream);border-radius:22px;padding:18px 20px;margin:26px 0 8px;position:relative;overflow:hidden}
+.ticket::before,.ticket::after{content:"";position:absolute;top:50%;width:22px;height:22px;margin-top:-11px;border-radius:50%;background:var(--white)}
+.ticket::before{left:-11px}.ticket::after{right:-11px}
+.ticket small{display:block;font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.7}
+.idbox{font-size:1.7rem;font-weight:700;letter-spacing:.07em;line-height:1.2;font-variant-numeric:tabular-nums}
+.ticket .btn{min-height:46px;padding:0 20px;font-size:.95rem;background:var(--cream);border-color:var(--cream)}
+.next{list-style:none;counter-reset:n;margin:22px 0 0}
+.next li{counter-increment:n;display:flex;gap:14px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+.next li::before{content:counter(n);flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--coralsoft);font-weight:700;font-size:.88rem}
+.outcard{text-align:left}
+.outcard .mark{width:84px;height:84px;margin-bottom:18px}
+.outcard .btn{margin-top:22px}
 
-footer{background:var(--plum);color:var(--cream);padding:30px 0 40px;font-size:.9rem}
-footer p{max-width:60ch;opacity:.85;margin-bottom:8px}
+/* footer */
+footer{background:var(--plum-d);color:var(--cream);padding:46px 0 calc(40px + env(safe-area-inset-bottom));font-size:.92rem}
+.fgrid{display:grid;gap:22px}
+footer .logo{margin-bottom:10px}
+footer p{max-width:60ch;opacity:.86;margin-bottom:8px}
 footer a{color:var(--sun)}
+footer .link{color:var(--sun);font-size:.92rem}
 
-/* terms */
-dialog{border:0;border-radius:24px;max-width:620px;width:calc(100% - 28px);max-height:86dvh;padding:0;color:var(--plum);background:var(--cream)}
-dialog::backdrop{background:rgba(30,12,50,.6)}
-.dh{display:flex;justify-content:space-between;align-items:center;padding:18px 22px;border-bottom:2px solid var(--plum);position:sticky;top:0;background:var(--cream)}
-.dh h2{font-size:1.25rem}
-.dh button{width:36px;height:36px;border-radius:50%;border:0;background:var(--plum);color:var(--cream);font-weight:700;cursor:pointer}
-.db{padding:6px 22px 24px;font-size:.95rem}.db h3{font-size:1rem;margin:18px 0 4px}.db p{margin-bottom:6px}
+/* terms dialog (bottom sheet on phones) */
+dialog{border:0;padding:0;color:var(--plum);background:var(--cream);border-radius:28px;width:min(660px,calc(100% - 28px));max-height:min(86dvh,780px);box-shadow:0 40px 90px -24px rgba(20,6,40,.65);overflow:hidden}
+dialog[open]{display:flex;flex-direction:column;animation:rise .35s var(--ease) both}
+dialog::backdrop{background:rgba(30,12,50,.62);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.dh{flex:none;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 22px;border-bottom:2px solid var(--plum);background:var(--cream)}
+.dh h2{font-size:1.3rem}
+.dh button{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:0;background:var(--plum);color:var(--cream);cursor:pointer}
+.db{flex:1;overflow:auto;overscroll-behavior:contain;padding:6px 22px 24px;font-size:.96rem}
+.db h3{font-size:1.02rem;font-weight:700;letter-spacing:-.01em;margin:20px 0 4px}.db p{margin-bottom:6px}
+.df{flex:none;padding:14px 22px calc(14px + env(safe-area-inset-bottom));border-top:1.5px solid var(--line);background:var(--cream)}
+.df .btn{width:100%;min-height:52px}
 
-@media (max-width:560px){.hero{padding-bottom:96px}.hero .bub{width:128px;right:-16px;bottom:-34px}}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* ---------- tablet and up ---------- */
+@media (min-width:600px){
+  .g2{grid-template-columns:1fr 1fr}
+  .card,fieldset{padding:30px 32px}
+  fieldset.flat{padding:0 0 16px}
+  .card.submit{padding:28px 32px 32px}
+  .hint,.fld,.consent,.err{margin-left:44px}
+  .hint{margin-bottom:14px}
+  .err{margin-top:12px}
+  fieldset.flat .hint,fieldset.flat .fld,fieldset.flat .err{margin-left:0}
+  .proof{padding:30px 32px}
+  .proof .hint{margin-left:0}
+  .proof .fld,.proof .err{margin-left:0}
+  .facts{display:flex;flex-wrap:wrap;max-width:none}
+  .facts li{border-radius:99px;padding:9px 16px 9px 12px;font-size:.92rem}
+  .facts .ic{width:18px;height:18px}
+  .tag{display:inline-flex}
+  .cols2{display:grid;grid-template-columns:1fr 1fr;column-gap:10px}
+  .seg{font-size:.84rem;min-height:84px}
+  .seg b{font-size:1.55rem}
+  .submit .btn.full{width:auto;min-width:320px}
+  .fgrid{grid-template-columns:1.1fr 1fr;gap:56px}
+}
+@media (min-width:900px){
+  .hero{padding:48px 0 150px}
+  .hero-in{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);align-items:center;gap:40px}
+  .hero-art{position:relative;right:auto;top:auto;width:100%;max-width:440px;height:370px;opacity:1;justify-self:end}
+  .hero-art .bub{position:absolute;right:0;bottom:0;width:74%}
+  .hero-art .q{display:block;position:absolute;left:0;top:6px;width:236px;z-index:2}
+  .hero-art .tagp{display:block;position:absolute;left:14px;bottom:34px;z-index:2}
+}
+@media (min-width:980px){
+  .layout{max-width:1120px;display:grid;grid-template-columns:300px minmax(0,1fr);gap:48px;align-items:start;padding:0 20px 120px}
+  .side{position:sticky;top:96px;margin:-130px 0 0;align-self:start}
+  .content{padding-top:34px;max-width:780px}
+  .stepcard{padding:26px 24px 12px}
+  .steps{display:flex;flex-direction:column}
+  .st{flex-direction:row;align-items:flex-start;gap:16px;text-align:left;padding-bottom:28px;font-size:1.02rem}
+  .st:last-child{padding-bottom:12px}
+  .st .tx{display:flex;flex-direction:column;gap:2px;padding-top:4px}
+  .st small{display:block;line-height:1.35}
+  .st i{width:36px;height:36px}
+  .st:not(:last-child)::after{top:40px;bottom:4px;left:17px;right:auto;width:3px;height:auto}
+  .sidehelp{display:block;margin-top:16px;padding:18px 20px;border-radius:22px;background:var(--plum);color:var(--cream);font-size:.92rem;line-height:1.5}
+  .sidehelp h3{font-size:1.1rem;font-weight:700;margin-bottom:6px}
+  .sidehelp p{opacity:.9;margin-bottom:6px}
+  .sidehelp a{color:var(--sun);font-weight:700}
+  .panel h2{font-size:clamp(2.6rem,4vw,3.6rem)}
+}
+body[data-stage=out] .side{display:none}
+body[data-stage=out] .layout{grid-template-columns:minmax(0,680px);justify-content:center}
+body[data-stage=out] .content{padding-top:40px}
+
+/* ---------- phones ---------- */
+@media (max-width:599px){.btn{padding:0 20px;font-size:1rem}.btn .ic{width:18px;height:18px}.g2{grid-template-columns:1fr 1fr;gap:14px}.g2 label.f:not(.half){grid-column:1/-1}}
+@media (max-width:639px){
+  .scale,.scale tbody{display:block}
+  .scale thead{display:none}
+  .scale tr{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;padding:16px 0;border-top:1px solid var(--line)}
+  .scale tr:first-child{border-top:0;padding-top:2px}
+  .scale td,.scale td:not(:first-child){display:block;width:auto;padding:0;border:0;background:none!important}
+  .scale td:first-child{grid-column:1/-1;margin-bottom:4px;padding:0}
+  .scale td.ends{display:flex;grid-column:1/-1;justify-content:space-between;font-size:.72rem;color:var(--mute);margin-top:-1px}
+  .scale td.na{grid-column:1/-1}
+  .pt span{height:48px}
+  .scale td.na .pt span{height:42px;font-weight:500;font-size:.9rem}
+  .pt span b.d{display:none}.pt span b.m{display:inline}
+  dialog{width:100%;max-width:none;margin:auto 0 0;border-radius:28px 28px 0 0;max-height:90dvh}
+  .ticket .btn{width:100%}
+  .pill .pb{display:none}
+}
+@media (max-width:389px){
+  .pill{padding:6px 11px;font-size:.8rem}
+  .logo{font-size:1.2rem}.logo svg{width:28px;height:28px}
+  .st{font-size:.76rem}
+  .seg{font-size:.66rem}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
-<body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="mark" viewBox="0 0 52 52"><path d="M8 8h36a6 6 0 0 1 6 6v20a6 6 0 0 1-6 6H26l-10 9v-9H8a6 6 0 0 1-6-6V14a6 6 0 0 1 6-6z" fill="#FF6B57"/><circle cx="26" cy="24" r="7" fill="#FFF4E8"/></symbol></svg>
+<body data-stage="register">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mark" viewBox="0 0 52 52"><path d="M8 8h36a6 6 0 0 1 6 6v20a6 6 0 0 1-6 6H26l-10 9v-9H8a6 6 0 0 1-6-6V14a6 6 0 0 1 6-6z" fill="#FF6B57"/><circle cx="26" cy="24" r="7" fill="#FFF4E8"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6l8-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></symbol>
+  <symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M14.8 9.4c-.6-.9-1.6-1.3-2.8-1.3-1.6 0-2.7.9-2.7 2.1 0 2.9 5.5 1.3 5.5 4.2 0 1.2-1.2 2.1-2.8 2.1-1.3 0-2.4-.5-3-1.4M12 6.5v1.6m0 7.8v1.6"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.1 7-11.5A7 7 0 0 0 5 9.5C5 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h3.5L10 8l-2 1.5a11 11 0 0 0 6.5 6.5L16 14l4 1.5V19a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-5-5l5 5-5 5"/></symbol>
+  <symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z"/></symbol>
+</svg>
 
-<div class="bar"><div class="wrap">
-  <a class="logo" href="/" aria-label="Tap Theory home"><svg viewBox="0 0 52 52" aria-hidden="true"><use href="#mark"/></svg><span>tap<b>theory</b></span></a>
-  <small>Private study page</small>
-</div></div>
+<noscript><div class="wrap"><p class="note" style="margin:16px 0">This study page needs JavaScript. Please turn it on, or email info@taptheory.co.</p></div></noscript>
 
-<header class="hero"><div class="wrap">
-  <p class="collab">Tap Theory x Jackpot City</p>
-  <h1>Try it. Tell us the truth. Get paid.</h1>
-  <p>A paid study for adults in Canada. Four short steps, all on this page. You don't have to wager to take part.</p>
+<div class="top">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="Tap Theory home"><svg viewBox="0 0 52 52" aria-hidden="true"><use href="#mark"/></svg><span>tap<b>theory</b></span></a>
+    <div class="top-r">
+      <span class="tag"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg>Private study page</span>
+      <span class="pill" id="stepPill" aria-live="polite">Step 1 of 4</span>
+    </div>
+  </div>
+  <div class="meter" aria-hidden="true"><i id="meter"></i></div>
 </div>
-<svg class="bub" viewBox="0 0 200 170" aria-hidden="true"><path d="M30 10h140a24 24 0 0 1 24 24v76a24 24 0 0 1-24 24h-70l-40 34v-34H30a24 24 0 0 1-24-24V34A24 24 0 0 1 30 10z" fill="#FF6B57"/><circle class="d" cx="62" cy="72" r="13" fill="#FFF4E8"/><circle class="d" cx="100" cy="72" r="13" fill="#FFF4E8"/><circle class="d" cx="138" cy="72" r="13" fill="#FFF4E8"/></svg>
+
+<header class="hero">
+  <div class="wrap hero-in">
+    <div class="hero-copy">
+      <p class="collab"><i></i><span>Tap Theory <span class="x">x</span> Jackpot City</span></p>
+      <h1>Try it. Tell us the truth. <span class="hl">Get paid.</span></h1>
+      <p class="sub">A paid study for adults in Canada. Four short steps, all on this page. You don't have to wager to take part.</p>
+      <ul class="facts">
+        <li><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg>About 3 minutes to register</li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg>No wagering needed</li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-coin"/></svg>Paid once we verify</li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>Adults in Canada</li>
+      </ul>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="q">How easy was sign-up?<div class="rate"><i>1</i><i>2</i><i>3</i><i class="on">4</i><i>5</i></div></div>
+      <svg class="bub" viewBox="0 0 200 170"><path d="M30 10h140a24 24 0 0 1 24 24v76a24 24 0 0 1-24 24h-70l-40 34v-34H30a24 24 0 0 1-24-24V34A24 24 0 0 1 30 10z" fill="#FF6B57"/><circle class="d" cx="62" cy="72" r="13" fill="#FFF4E8"/><circle class="d" cx="100" cy="72" r="13" fill="#FFF4E8"/><circle class="d" cx="138" cy="72" r="13" fill="#FFF4E8"/></svg>
+      <div class="tagp">Be honest, good or bad</div>
+    </div>
+  </div>
 </header>
 
-<main><div class="wrap">
+<main>
+<div class="layout">
 
-<ol class="steps" id="stepper" aria-label="Your progress" style="list-style:none">
-  <li class="st on" data-s="1"><i>1</i>Register</li>
-  <li class="st" data-s="2"><i>2</i>Try it</li>
-  <li class="st" data-s="3"><i>3</i>Feedback</li>
-  <li class="st" data-s="4"><i>4</i>Done</li>
-</ol>
+  <aside class="side">
+    <nav class="stepcard" aria-label="Your progress">
+      <ol class="steps" id="stepper">
+        <li class="st on" data-s="1" aria-current="step"><i>1</i><span class="tx"><b>Register</b><small>Check you qualify</small></span></li>
+        <li class="st" data-s="2"><i>2</i><span class="tx"><b>Try it</b><small>Use Jackpot City your way</small></span></li>
+        <li class="st" data-s="3"><i>3</i><span class="tx"><b>Feedback</b><small>Tell us how it went</small></span></li>
+        <li class="st" data-s="4"><i>4</i><span class="tx"><b>Done</b><small>We email you about payment</small></span></li>
+      </ol>
+    </nav>
+    <div class="sidehelp">
+      <h3>Questions?</h3>
+      <p>Email <a href="mailto:info@taptheory.co">info@taptheory.co</a> and we'll help.</p>
+      <p>Gambling help, free and 24/7: ConnexOntario <a href="tel:+18665312600">1-866-531-2600</a>.</p>
+    </div>
+  </aside>
+
+  <div class="content">
 
 <!-- ============ STEP 1: REGISTER ============ -->
 <section class="panel" id="p-register" aria-labelledby="h-register">
-  <h2 id="h-register" tabindex="-1">Register</h2>
-  <p class="lead">Takes about three minutes. We check if you qualify, then your steps unlock right here and we email you a link to come back to.</p>
+  <div class="ph">
+    <p class="kicker">Step 1 of 4</p>
+    <h2 id="h-register" tabindex="-1">Register</h2>
+    <p class="lead">Takes about three minutes. We check if you qualify, then your steps unlock right here and we email you a link to come back to.</p>
+  </div>
 
   <form id="fReg" novalidate>
     <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0">
 
     <fieldset data-req="details">
-      <legend>About you</legend>
+      <legend><span class="n"><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg></span>About you</legend>
       <div class="g2">
-        <label class="f">First name<input type="text" name="first_name" autocomplete="given-name"></label>
-        <label class="f">Last name<input type="text" name="last_name" autocomplete="family-name"></label>
-        <label class="f">Email<input type="email" name="email" autocomplete="email" inputmode="email"></label>
-        <label class="f">Phone<input type="tel" name="phone" autocomplete="tel"></label>
-        <label class="f">City<input type="text" name="city" autocomplete="address-level2"></label>
-        <label class="f">Referral code <span class="o">(if you have one)</span><input type="text" name="referral_code" autocomplete="off"></label>
+        <label class="f half">First name<input type="text" name="first_name" autocomplete="given-name" autocapitalize="words" enterkeyhint="next"></label>
+        <label class="f half">Last name<input type="text" name="last_name" autocomplete="family-name" autocapitalize="words" enterkeyhint="next"></label>
+        <label class="f">Email<input type="email" name="email" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" enterkeyhint="next"><span class="sm">We email your return link here.</span></label>
+        <label class="f">Phone<input type="tel" name="phone" autocomplete="tel" inputmode="tel" enterkeyhint="next"></label>
+        <label class="f">City<input type="text" name="city" autocomplete="address-level2" autocapitalize="words" enterkeyhint="next"></label>
+        <label class="f">Referral code <span class="o">(if you have one)</span><input type="text" name="referral_code" autocomplete="off" autocapitalize="characters" enterkeyhint="done"></label>
       </div>
       <p class="err">Fill in your name, a valid email, phone and city.</p>
     </fieldset>
@@ -198,8 +490,8 @@ dialog::backdrop{background:rgba(30,12,50,.6)}
 
     <fieldset data-req="consent">
       <legend><span class="n">2</span>Age and consent</legend>
-      <p class="hint" id="consentText">Select where you live in question 1 first.</p>
-      <div class="fld" id="consentOpts">
+      <p class="consent empty" id="consentText">Select where you live in question 1 first.</p>
+      <div class="fld" id="consentOpts" style="margin-top:0">
         <label class="opt"><input type="radio" name="consent" value="yes" disabled>Yes, I confirm and agree</label>
         <label class="opt"><input type="radio" name="consent" value="no" disabled>No</label>
         <div class="note" id="consentNote" hidden>You need to be of legal age and agree to continue. You can close this page. Nothing has been saved.</div>
@@ -210,7 +502,7 @@ dialog::backdrop{background:rgba(30,12,50,.6)}
     <div id="rest">
       <fieldset data-req="usage">
         <legend><span class="n">3</span>In the last 12 months, how have you used licensed online gambling sites?</legend>
-        <div class="fld" style="margin-top:10px">
+        <div class="fld">
           <label class="opt"><input type="radio" name="usage" value="Never">Never, I don't have an account</label>
           <label class="opt"><input type="radio" name="usage" value="Account only">I have an account but rarely or never deposit</label>
           <label class="opt"><input type="radio" name="usage" value="Occasional">Now and then, within a budget</label>
@@ -221,7 +513,7 @@ dialog::backdrop{background:rgba(30,12,50,.6)}
 
       <fieldset data-req="player_type">
         <legend><span class="n">4</span>Which describes you best?</legend>
-        <div class="fld" style="margin-top:10px">
+        <div class="fld">
           <label class="opt"><input type="radio" name="player_type" value="Sports bettor">Mostly sports betting</label>
           <label class="opt"><input type="radio" name="player_type" value="Casino player">Mostly casino games</label>
           <label class="opt"><input type="radio" name="player_type" value="Both">Both</label>
@@ -233,7 +525,7 @@ dialog::backdrop{background:rgba(30,12,50,.6)}
       <fieldset data-req="rg_tools">
         <legend><span class="n">5</span>Do you know about responsible gaming tools, and do you use any right now?</legend>
         <p class="hint">Select all that apply.</p>
-        <div class="fld" id="rgTools">
+        <div class="fld cols2" id="rgTools" style="margin-top:0">
           <label class="opt"><input type="checkbox" name="rg_tools" value="Deposit limits">Deposit limits</label>
           <label class="opt"><input type="checkbox" name="rg_tools" value="Wagering limits">Wagering limits</label>
           <label class="opt"><input type="checkbox" name="rg_tools" value="Loss limits">Loss limits</label>
@@ -250,76 +542,96 @@ dialog::backdrop{background:rgba(30,12,50,.6)}
       <fieldset data-req="consider">
         <legend><span class="n">6</span>Do you want to be considered for this study?</legend>
         <p class="hint">I understand a study invite is not a recommendation to gamble, and I don't have to wager to take part.</p>
-        <div class="fld">
+        <div class="fld" style="margin-top:0">
           <label class="opt"><input type="radio" name="consider" value="yes">Yes, consider me</label>
           <label class="opt"><input type="radio" name="consider" value="no">No</label>
-          <div class="help"><span aria-hidden="true">💬</span><span>Need to talk to someone about gambling? <b>ConnexOntario: 1-866-531-2600</b>, free, confidential, 24/7. Outside Ontario, find free help in your province at responsiblegambling.org.</span></div>
+          <div class="help"><span class="hi" aria-hidden="true"><svg class="ic"><use href="#i-phone"/></svg></span><span>Need to talk to someone about gambling? <b>ConnexOntario: <a href="tel:+18665312600">1-866-531-2600</a></b>, free, confidential, 24/7. Outside Ontario, find free help in your province at <a href="https://www.responsiblegambling.org" target="_blank" rel="noopener noreferrer">responsiblegambling.org</a>.</span></div>
         </div>
         <p class="err">Please answer this one.</p>
       </fieldset>
     </div>
 
-    <fieldset data-req="terms" style="border-top-width:0;padding-top:0">
-      <label class="opt"><input type="checkbox" name="terms" value="accepted"><span>I accept the Tap Theory <a href="#" class="termsLink">Terms and Conditions</a></span></label>
-      <p class="err" style="margin-left:0">You need to accept the terms to submit.</p>
-    </fieldset>
-
-    <button class="btn full" type="submit" id="regBtn">Submit and unlock my steps</button>
-    <p class="status" id="regStatus" role="status" aria-live="polite"></p>
+    <div id="send" class="card submit">
+      <fieldset class="flat" data-req="terms">
+        <label class="opt"><input type="checkbox" name="terms" value="accepted"><span>I accept the Tap Theory <a href="#" class="termsLink">Terms and Conditions</a></span></label>
+        <p class="err">You need to accept the terms to submit.</p>
+      </fieldset>
+      <button class="btn full" type="submit" id="regBtn">Submit and unlock my steps<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+      <p class="status" id="regStatus" role="status" aria-live="polite"></p>
+    </div>
   </form>
 </section>
 
 <!-- ============ NOT ELIGIBLE ============ -->
 <section class="panel" id="p-out" aria-labelledby="h-out" hidden>
-  <h2 id="h-out" tabindex="-1">Thanks for signing up</h2>
-  <p class="lead" id="outText"></p>
+  <div class="card outcard">
+    <svg class="mark" viewBox="0 0 52 52" aria-hidden="true"><use href="#mark"/></svg>
+    <h2 id="h-out" tabindex="-1">Thanks for signing up</h2>
+    <p class="lead" id="outText"></p>
+    <a class="btn ghost" href="/">Back to Tap Theory</a>
+  </div>
 </section>
 
 <!-- ============ STEP 2: TRY IT ============ -->
 <section class="panel" id="p-try" aria-labelledby="h-try" hidden>
-  <h2 id="h-try" tabindex="-1">Your turn: try Jackpot City</h2>
-  <p class="lead" id="tryLead">Do these in order, on the device you normally use. Stay in your province and don't use a VPN.</p>
+  <div class="ph">
+    <p class="kicker">Step 2 of 4</p>
+    <h2 id="h-try" tabindex="-1">Your turn: try Jackpot City</h2>
+    <p class="lead" id="tryLead">Do these in order, on the device you normally use. Stay in your province and don't use a VPN.</p>
+    <p class="idchip">Your participant ID <b class="idv"></b></p>
+  </div>
 
-  <ol class="how" id="how"></ol>
+  <div class="banner" id="unlocked" hidden><svg class="ic" aria-hidden="true"><use href="#i-spark"/></svg><span>You're in. Your steps are unlocked.</span></div>
 
-  <div class="help" style="margin:0 0 22px"><span aria-hidden="true">💬</span><span>You don't have to deposit or wager to take part. Only do what you're comfortable with. If gambling stops feeling fun, ConnexOntario is free and open 24/7 at <b>1-866-531-2600</b>, or visit responsiblegambling.org.</span></div>
+  <a class="btn jc" id="goJC" href="#" target="_blank" rel="noopener noreferrer" hidden>Open Jackpot City<svg class="ic" aria-hidden="true"><use href="#i-ext"/></svg></a>
 
-  <a class="btn" id="goJC" href="#" target="_blank" rel="noopener noreferrer" hidden style="margin-bottom:26px">Open Jackpot City</a>
+  <div class="card">
+    <div class="card-h"><h3>Your steps</h3><span class="tickcount" id="tickCount"></span></div>
+    <p class="hint" style="margin:0">Tap a number to tick a step off as you go.</p>
+    <ol class="how" id="how"></ol>
+  </div>
 
-  <form class="proof" id="fProof" novalidate>
-    <h3>Send your proof</h3>
-    <p class="hint" style="margin-left:0">So we know you did the study yourself. Hide your password, card numbers and ID numbers before you take the screenshots.</p>
+  <div class="help" style="margin:0 0 16px"><span class="hi" aria-hidden="true"><svg class="ic"><use href="#i-phone"/></svg></span><span>You don't have to deposit or wager to take part. Only do what you're comfortable with. If gambling stops feeling fun, ConnexOntario is free and open 24/7 at <b><a href="tel:+18665312600">1-866-531-2600</a></b>, or visit <a href="https://www.responsiblegambling.org" target="_blank" rel="noopener noreferrer">responsiblegambling.org</a>.</span></div>
 
-    <fieldset data-req="acct" style="border-top-width:0;padding-top:6px;padding-bottom:12px">
-      <label class="f">Your Jackpot City username or account email<input type="text" name="acct" autocomplete="off" autocapitalize="none"></label>
-      <p class="err" style="margin-left:0">Enter the username or email you used.</p>
+  <form class="card proof" id="fProof" novalidate>
+    <div class="ph2"><span class="hi" aria-hidden="true"><svg class="ic"><use href="#i-upload"/></svg></span><h3>Send your proof</h3></div>
+    <p class="hint">So we know you did the study yourself. Hide your password, card numbers and ID numbers before you take the screenshots.</p>
+
+    <fieldset class="flat" data-req="acct">
+      <label class="f">Your Jackpot City username or account email<input type="text" name="acct" autocomplete="off" autocapitalize="none" spellcheck="false"></label>
+      <p class="err">Enter the username or email you used.</p>
     </fieldset>
 
-    <fieldset data-req="shots" style="border-top-width:0;padding-top:0;padding-bottom:12px">
-      <label class="drop" id="drop"><input type="file" id="file" accept="image/*" multiple>Tap to add screenshots<br><span style="font-weight:400;opacity:.75;font-size:.92rem">2 to 4 images</span></label>
+    <fieldset class="flat" data-req="shots">
+      <label class="drop" id="drop"><input type="file" id="file" accept="image/*" multiple><span class="up"><svg class="ic" aria-hidden="true"><use href="#i-upload"/></svg></span><span id="dropText">Tap to add screenshots</span><span class="ds">2 to 4 images</span></label>
+      <p class="shotcount" id="shotCount" aria-live="polite"></p>
       <div class="thumbs" id="thumbs"></div>
-      <p class="err" style="margin-left:0" id="shotErr">Add at least 2 screenshots.</p>
+      <p class="err" id="shotErr">Add at least 2 screenshots.</p>
     </fieldset>
 
-    <fieldset style="border-top-width:0;padding-top:0;padding-bottom:12px">
+    <fieldset class="flat">
       <label class="f">Anything we should know? <span class="o">(optional)</span><textarea name="notes" placeholder="e.g. Verification took two tries"></textarea></label>
     </fieldset>
 
-    <fieldset data-req="own" style="border-top-width:0;padding-top:0;padding-bottom:12px">
-      <label class="opt"><input type="checkbox" name="own" value="yes">These screenshots are from my own account, taken by me, and I've hidden anything private.</label>
-      <p class="err" style="margin-left:0">Please confirm.</p>
+    <fieldset class="flat" data-req="own">
+      <label class="opt"><input type="checkbox" name="own" value="yes"><span>These screenshots are from my own account, taken by me, and I've hidden anything private.</span></label>
+      <p class="err">Please confirm.</p>
     </fieldset>
 
-    <button class="btn full" type="submit" id="proofBtn">Submit proof and continue</button>
+    <button class="btn full" type="submit" id="proofBtn">Submit proof and continue<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>
     <p class="status" id="proofStatus" role="status" aria-live="polite"></p>
-    <p style="margin-top:14px;font-size:.92rem">Already sent your proof? <button class="link" type="button" id="skipProof">Go to the feedback form</button></p>
+    <p style="margin-top:6px;font-size:.95rem">Already sent your proof? <button class="link" type="button" id="skipProof">Go to the feedback form</button></p>
   </form>
 </section>
 
 <!-- ============ STEP 3: FEEDBACK ============ -->
 <section class="panel" id="p-fb" aria-labelledby="h-fb" hidden>
-  <h2 id="h-fb" tabindex="-1">How did it go?</h2>
-  <p class="lead">Be honest, good or bad. That's what Jackpot City is paying for. <button class="link" type="button" id="backTry">Back to the steps</button></p>
+  <div class="ph">
+    <p class="kicker">Step 3 of 4</p>
+    <h2 id="h-fb" tabindex="-1">How did it go?</h2>
+    <p class="lead">Be honest, good or bad. That's what Jackpot City is paying for. <button class="link" type="button" id="backTry">Back to the steps</button></p>
+    <p class="idchip">Your participant ID <b class="idv"></b></p>
+  </div>
 
   <form id="fFb" novalidate>
     <fieldset data-req="ease">
@@ -331,23 +643,23 @@ dialog::backdrop{background:rgba(30,12,50,.6)}
 
     <fieldset data-req="keep">
       <legend><span class="n">2</span>How likely are you to keep using Jackpot City?</legend>
-      <div class="fld chips" style="margin-top:10px" id="keepOpts"></div>
+      <div class="fld seg5" id="keepOpts"></div>
       <p class="err">Pick one.</p>
     </fieldset>
 
     <fieldset data-req="rgused">
       <legend><span class="n">3</span>Did you use any responsible gaming tools on Jackpot City?</legend>
       <p class="hint">Select all that apply.</p>
-      <div class="fld chips" id="rgUsed"></div>
+      <div class="fld chips" id="rgUsed" style="margin-top:0"></div>
       <p class="err">Pick at least one, or "I didn't use any".</p>
     </fieldset>
 
     <fieldset data-req="issues">
       <legend><span class="n">4</span>Did anything use unclear wording, push you to keep going, or feel wrong for a licensed 18+/19+ product?</legend>
-      <div class="fld" style="margin-top:10px">
+      <div class="fld">
         <label class="opt"><input type="radio" name="issues" value="no">No</label>
         <label class="opt"><input type="radio" name="issues" value="yes">Yes</label>
-        <div id="issuesMore" hidden><label class="f">What happened?<textarea name="issues_detail" placeholder="e.g. A pop-up kept offering a bonus after I tried to log out"></textarea></label></div>
+        <div id="issuesMore" hidden style="margin-top:14px"><label class="f">What happened?<textarea name="issues_detail" placeholder="e.g. A pop-up kept offering a bonus after I tried to log out"></textarea></label></div>
       </div>
       <p class="err">Please answer this one.</p>
     </fieldset>
@@ -361,7 +673,7 @@ dialog::backdrop{background:rgba(30,12,50,.6)}
 
     <fieldset data-req="device">
       <legend><span class="n">6</span>What did you use to try Jackpot City?</legend>
-      <div class="fld chips" style="margin-top:10px">
+      <div class="fld chips">
         <label class="opt"><input type="radio" name="device" value="Phone app">Phone, the app</label>
         <label class="opt"><input type="radio" name="device" value="Phone browser">Phone, in a browser</label>
         <label class="opt"><input type="radio" name="device" value="Computer">Computer</label>
@@ -372,62 +684,84 @@ dialog::backdrop{background:rgba(30,12,50,.6)}
 
     <fieldset data-req="liked">
       <legend><span class="n">7</span>What did you like most about using Jackpot City?</legend>
-      <div class="fld" style="margin-top:10px"><textarea name="liked" placeholder="e.g. Signing up only took a couple of minutes"></textarea></div>
+      <div class="fld"><textarea name="liked" placeholder="e.g. Signing up only took a couple of minutes"></textarea></div>
       <p class="err">Tell us at least one thing.</p>
     </fieldset>
 
     <fieldset data-req="frustrated">
       <legend><span class="n">8</span>Was anything confusing, slow or frustrating?</legend>
       <p class="hint">If nothing, just say so.</p>
-      <div class="fld"><textarea name="frustrated" placeholder="e.g. I couldn't find where to set a deposit limit"></textarea></div>
+      <div class="fld" style="margin-top:0"><textarea name="frustrated" placeholder="e.g. I couldn't find where to set a deposit limit"></textarea></div>
       <p class="err">Please answer, even if it's "nothing".</p>
     </fieldset>
 
     <fieldset>
       <legend><span class="n">9</span>If you could change one thing about Jackpot City, what would it be?</legend>
       <p class="hint">Optional.</p>
-      <div class="fld"><textarea name="change_one" placeholder="One change that would make it better"></textarea></div>
+      <div class="fld" style="margin-top:0"><textarea name="change_one" placeholder="One change that would make it better"></textarea></div>
     </fieldset>
 
     <fieldset>
       <legend><span class="n">10</span>Anything else you want to tell us?</legend>
       <p class="hint">Optional.</p>
-      <div class="fld"><textarea name="comments"></textarea></div>
+      <div class="fld" style="margin-top:0"><textarea name="comments"></textarea></div>
     </fieldset>
 
-    <fieldset data-req="confirm" style="border-top-width:0;padding-top:0;padding-bottom:8px">
-      <label class="opt"><input type="checkbox" name="confirm" value="yes">I confirm this report is accurate and I did the study myself.</label>
-      <p class="err" style="margin-left:0">Please confirm.</p>
-    </fieldset>
-    <fieldset data-req="terms2" style="border-top-width:0;padding-top:0">
-      <label class="opt"><input type="checkbox" name="terms2" value="accepted"><span>I accept the Tap Theory <a href="#" class="termsLink">Terms and Conditions</a></span></label>
-      <p class="err" style="margin-left:0">You need to accept the terms to submit.</p>
-    </fieldset>
-
-    <button class="btn full" type="submit" id="fbBtn">Submit my feedback</button>
-    <p class="status" id="fbStatus" role="status" aria-live="polite"></p>
+    <div class="card submit">
+      <fieldset class="flat" data-req="confirm">
+        <label class="opt"><input type="checkbox" name="confirm" value="yes"><span>I confirm this report is accurate and I did the study myself.</span></label>
+        <p class="err">Please confirm.</p>
+      </fieldset>
+      <fieldset class="flat" data-req="terms2">
+        <label class="opt"><input type="checkbox" name="terms2" value="accepted"><span>I accept the Tap Theory <a href="#" class="termsLink">Terms and Conditions</a></span></label>
+        <p class="err">You need to accept the terms to submit.</p>
+      </fieldset>
+      <button class="btn full" type="submit" id="fbBtn">Submit my feedback<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+      <p class="status" id="fbStatus" role="status" aria-live="polite"></p>
+    </div>
   </form>
 </section>
 
 <!-- ============ STEP 4: DONE ============ -->
 <section class="panel" id="p-done" aria-labelledby="h-done" hidden>
-  <svg class="big" viewBox="0 0 96 84" aria-hidden="true"><path d="M12 4h72a10 10 0 0 1 10 10v38a10 10 0 0 1-10 10H46L26 80V62H12A10 10 0 0 1 2 52V14A10 10 0 0 1 12 4z" fill="#FF6B57"/><path d="M30 33l12 12 24-24" fill="none" stroke="#FFF4E8" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-  <h2 id="h-done" tabindex="-1">You're done, <span id="doneName"></span>.</h2>
-  <p class="lead">Your participation in the Tap Theory x Jackpot City study is complete. We'll check your proof and feedback, then be in touch about your payment at the email you registered with. There's nothing else you need to do.</p>
-  <div class="idbox" id="doneId"></div>
-  <p style="font-size:.92rem">Keep your participant ID. Quote it if you ever email us about this study.</p>
+  <div class="card">
+    <div class="celebrate">
+      <svg viewBox="0 0 96 84" aria-hidden="true"><path d="M12 4h72a10 10 0 0 1 10 10v38a10 10 0 0 1-10 10H46L26 80V62H12A10 10 0 0 1 2 52V14A10 10 0 0 1 12 4z" fill="#FF6B57"/><path d="M30 33l12 12 24-24" fill="none" stroke="#FFF4E8" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div id="confetti" aria-hidden="true"></div>
+    </div>
+    <h2 id="h-done" tabindex="-1">You're done<span id="doneName"></span>.</h2>
+    <p class="lead">Your participation in the Tap Theory x Jackpot City study is complete. We'll check your proof and feedback, then be in touch about your payment at the email you registered with. There's nothing else you need to do.</p>
+    <div class="ticket">
+      <div><small>Participant ID</small><div class="idbox" id="doneId"></div></div>
+      <button class="btn" type="button" id="copyId"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg><span>Copy ID</span></button>
+    </div>
+    <p style="font-size:.95rem;color:var(--mute)">Keep your participant ID. Quote it if you ever email us about this study.</p>
+    <ol class="next" aria-label="What happens next">
+      <li><span><b>We check your work.</b> We review your proof and feedback.</span></li>
+      <li><span><b>We email you about payment.</b> <span id="doneMail">It goes to the email you registered with.</span></span></li>
+      <li><span><b>That's it.</b> Nothing else to do on your side.</span></li>
+    </ol>
+  </div>
 </section>
 
-</div></main>
+  </div><!-- /content -->
+</div><!-- /layout -->
+</main>
 
-<footer><div class="wrap">
-  <p>Canada only. 18+ or 19+ depending on your province. Play responsibly.</p>
-  <p>Questions? <a href="mailto:info@taptheory.co">info@taptheory.co</a> · Gambling help: ConnexOntario 1-866-531-2600 or responsiblegambling.org</p>
-  <p><button class="link" id="reset" type="button" style="color:var(--sun)">Not you? Start over on this device</button></p>
+<footer><div class="wrap fgrid">
+  <div>
+    <a class="logo" href="/" aria-label="Tap Theory home"><svg viewBox="0 0 52 52" aria-hidden="true"><use href="#mark"/></svg><span>tap<b>theory</b></span></a>
+    <p>Canada only. 18+ or 19+ depending on your province. Play responsibly.</p>
+  </div>
+  <div>
+    <p>Questions? <a href="mailto:info@taptheory.co">info@taptheory.co</a></p>
+    <p>Gambling help: ConnexOntario <a href="tel:+18665312600">1-866-531-2600</a> or <a href="https://www.responsiblegambling.org" target="_blank" rel="noopener noreferrer">responsiblegambling.org</a></p>
+    <p><button class="link" id="reset" type="button">Not you? Start over on this device</button></p>
+  </div>
 </div></footer>
 
 <dialog id="terms" aria-labelledby="termsTitle">
-  <div class="dh"><h2 id="termsTitle">Tap Theory Terms and Conditions</h2><button id="closeTerms" aria-label="Close">✕</button></div>
+  <div class="dh"><h2 id="termsTitle">Tap Theory Terms and Conditions</h2><button id="closeTerms" aria-label="Close"><svg class="ic" aria-hidden="true" style="stroke-width:2.6"><use href="#i-x"/></svg></button></div>
   <div class="db">
     <h3>1. Who we are</h3><p>Tap Theory connects companies with real people who try their products and platforms and give honest feedback. Contact: info@taptheory.co.</p>
     <h3>2. Who can take part</h3><p>You must be of legal gambling age in your province (18 in Alberta, Manitoba and Quebec, 19 everywhere else), live in Canada, and complete the study while physically in your province of residence. No VPNs. One Tap Theory account per person.</p>
@@ -439,6 +773,7 @@ dialog::backdrop{background:rgba(30,12,50,.6)}
     <h3>8. Ending participation</h3><p>You can leave at any time. We can remove accounts that break these terms or give false information.</p>
     <h3>9. Changes</h3><p>We may update these terms. If we make a big change, we'll tell you by email before it applies.</p>
   </div>
+  <div class="df"><button class="btn" type="button" id="okTerms">Got it</button></div>
 </dialog>
 
 <script>
@@ -467,46 +802,115 @@ const KEY="tt_jc_v1";
 let S={};
 try{S=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const desktop=matchMedia("(min-width:980px)");
+const mouse=matchMedia("(hover:hover) and (pointer:fine)");
 
 /* link from email: ?id=JC-XXXXXX */
 (()=>{const id=(new URLSearchParams(location.search).get("id")||"").toUpperCase();
   if(/^JC-[A-Z0-9]{6}$/.test(id)&&S.id!==id){S={id,stage:"try"};save()}})();
 
+/* ---------- forms + rules (shared by validation and the live progress bar) ---------- */
+const fR=$("#fReg"),fP=$("#fProof"),fF=$("#fFb");
+let shots=[]; // {b64, url}
+const allRated=(f,name,list)=>list.every(([k])=>f.querySelector(`input[name="${name}__${k}"]:checked`));
+const checkedVals=(f,name)=>[...f.querySelectorAll(`input[name="${name}"]:checked`)].map(x=>x.value);
+const RR={
+  details:f=>f.first_name.value.trim()&&f.last_name.value.trim()&&/^\S+@\S+\.\S+$/.test(f.email.value.trim())&&f.phone.value.trim().length>=7&&f.city.value.trim(),
+  province:f=>!!f.province.value,
+  rg_tools:f=>checkedVals(f,"rg_tools").length>0,
+  terms:f=>f.terms.checked
+};
+const PR={acct:f=>f.acct.value.trim().length>=3,shots:()=>shots.length>=2,own:f=>f.own.checked};
+const FR={
+  ease:f=>allRated(f,"ease",EASE),ux:f=>allRated(f,"ux",UX),
+  rgused:f=>checkedVals(f,"rg_used").length>0,
+  liked:f=>f.liked.value.trim(),frustrated:f=>f.frustrated.value.trim(),
+  confirm:f=>f.confirm.checked,terms2:f=>f.terms2.checked
+};
+const FORMS={register:[fR,RR],try:[fP,PR],fb:[fF,FR]};
+// [fieldset, answered?] for every visible required question in a form
+const status=(form,rules)=>$$(`#${form.id} fieldset[data-req]`).filter(fs=>fs.offsetParent!==null).map(fs=>{
+  const r=fs.dataset.req;return[fs,!!(rules[r]?rules[r](form):form.querySelector(`input[name="${r}"]:checked`))]});
+
 /* ---------- rendering ---------- */
 const STAGE_STEP={register:1,out:1,try:2,fb:3,done:4};
-function render(focus){
-  const stage=S.stage&&S.id?S.stage:"register";
+const STAGE_NAME={1:"Register",2:"Try it",3:"Feedback",4:"Done"};
+let cur="register";
+function progress(){
+  const n=STAGE_STEP[cur],f=FORMS[cur];let frac=0;
+  if(f){const r=status(...f);r.forEach(([fs,ok])=>fs.classList.toggle("done",ok));frac=r.length?r.filter(x=>x[1]).length/r.length:0}
+  $("#meter").style.width=(cur==="done"||cur==="out"?100:Math.min(((n-1)+frac)/4*100,99))+"%";
+}
+function scrollToPanel(){
+  const t=desktop.matches?$(".content"):$(".stepcard");
+  t.scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"});
+}
+function render(focus,force){
+  const stage=force||(S.stage&&S.id?S.stage:"register");
+  cur=stage;document.body.dataset.stage=stage;
   ["register","out","try","fb","done"].forEach(k=>$("#p-"+k).hidden=k!==stage);
-  const n=STAGE_STEP[stage];
-  $("#stepper").hidden=stage==="out";
-  $$("#stepper .st").forEach(li=>{const s=+li.dataset.s;li.classList.toggle("on",s===n);li.classList.toggle("ok",s<n);li.querySelector("i").textContent=s<n?"✓":s;});
-  if(stage==="done"){$("#doneName").textContent=S.first||"thank you";$("#doneId").textContent=S.id}
-  if(focus){const h=$("#p-"+stage+" h2");window.scrollTo({top:0,behavior:"smooth"});setTimeout(()=>h&&h.focus({preventScroll:true}),250)}
+  const n=STAGE_STEP[stage],fin=stage==="done";
+  $$("#stepper .st").forEach(li=>{const s=+li.dataset.s,ok=s<n||fin;
+    li.classList.toggle("on",s===n&&!fin);li.classList.toggle("ok",ok);
+    li.querySelector("i").textContent=ok?"✓":s;
+    if(s===n)li.setAttribute("aria-current","step");else li.removeAttribute("aria-current")});
+  $("#stepPill").innerHTML=stage==="out"?"Thanks for signing up":fin?"Complete":`Step ${n} of 4<span class="pb">· ${STAGE_NAME[n]}</span>`;
+  $$(".idv").forEach(e=>e.textContent=S.id||"");
+  if(fin){
+    $("#doneName").textContent=S.first?", "+S.first:"";$("#doneId").textContent=S.id;
+    if(S.email)$("#doneMail").textContent="It goes to "+S.email+".";
+  }
+  if(stage!=="try")$("#unlocked").hidden=true;
+  progress();
+  if(focus){
+    scrollToPanel();
+    setTimeout(()=>{const h=$("#p-"+stage+" h2");h&&h.focus({preventScroll:true})},300);
+    if(fin&&!reduce)confetti();
+  }
 }
 function go(stage){S.stage=stage;save();render(true)}
 
+function confetti(){
+  const box=$("#confetti"),cols=["#FF6B57","#FFC24B","#5A3A80","#FFB3A6"];box.innerHTML="";
+  for(let i=0;i<26;i++){
+    const a=i/26*Math.PI*2+Math.random()*.35,d=80+Math.random()*95,e=document.createElement("i");
+    e.style.cssText=`--x:${(Math.cos(a)*d).toFixed(0)}px;--y:${(Math.sin(a)*d-15).toFixed(0)}px;--r:${(Math.random()*600-300)|0}deg;--c:${cols[i%4]};--dl:${(Math.random()*.18).toFixed(2)}s`;
+    box.appendChild(e);
+  }
+}
+
 /* ---------- generated bits ---------- */
-$("#how").innerHTML=STEPS.map(([t,x])=>`<li><h3>${t}</h3><p>${x}</p></li>`).join("");
+const ticks=()=>S.ticks||[];
+function drawSteps(){
+  $("#how").innerHTML=STEPS.map(([t,x],i)=>{const on=ticks().includes(i);
+    return`<li class="${on?"on":""}"><button type="button" class="tick" data-i="${i}" aria-pressed="${on}" aria-label="Step ${i+1}: ${t}. ${on?"Done, tap to undo":"Tap to mark done"}"><span class="num">${i+1}</span><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></button><div><h3>${t}</h3><p>${x}</p></div></li>`}).join("");
+  $("#tickCount").textContent=ticks().length?`${ticks().length} of ${STEPS.length} done`:"";
+}
+drawSteps();
+$("#how").addEventListener("click",e=>{const b=e.target.closest(".tick");if(!b)return;
+  const i=+b.dataset.i,t=ticks().slice();const k=t.indexOf(i);k>-1?t.splice(k,1):t.push(i);S.ticks=t;save();drawSteps();
+  $(`#how .tick[data-i="${i}"]`).focus({preventScroll:true})});
 if(JC_URL){const a=$("#goJC");a.href=JC_URL;a.hidden=false}
-const radioRow=(name,list)=>list.map(([k,l])=>`<tr><td>${l}</td>${[1,2,3,4,5].map(n=>`<td data-l="${n}"><input type="radio" name="${name}__${k}" value="${n}" aria-label="${l}: ${n}"></td>`).join("")}${name==="ease"?`<td data-l="N/A"><input type="radio" name="ease__${k}" value="NA" aria-label="${l}: did not do"></td>`:""}</tr>`).join("");
-$("#easeGrid tbody").innerHTML=radioRow("ease",EASE);
-$("#uxGrid tbody").innerHTML=radioRow("ux",UX);
-$("#keepOpts").innerHTML=["Very unlikely","Unlikely","Not sure","Likely","Very likely"].map((l,i)=>`<label class="opt"><input type="radio" name="keep" value="${i+1}">${l}</label>`).join("");
+const radioRow=(name,list,lo,hi)=>list.map(([k,l])=>`<tr><td>${l}</td>${[1,2,3,4,5].map(n=>`<td><label class="pt"><input type="radio" name="${name}__${k}" value="${n}" aria-label="${l}: ${n}"><span>${n}</span></label></td>`).join("")}<td class="ends" aria-hidden="true"><span>${lo}</span><span>${hi}</span></td>${name==="ease"?`<td class="na"><label class="pt"><input type="radio" name="ease__${k}" value="NA" aria-label="${l}: did not do"><span><b class="d">N/A</b><b class="m">I didn't do this</b></span></label></td>`:""}</tr>`).join("");
+$("#easeGrid tbody").innerHTML=radioRow("ease",EASE,"Very hard","Very easy");
+$("#uxGrid tbody").innerHTML=radioRow("ux",UX,"Strongly disagree","Strongly agree");
+$("#keepOpts").innerHTML=["Very unlikely","Unlikely","Not sure","Likely","Very likely"].map((l,i)=>`<label class="seg"><input type="radio" name="keep" value="${i+1}"><b>${i+1}</b><span>${l}</span></label>`).join("");
 $("#rgUsed").innerHTML=RG.map(r=>`<label class="opt"><input type="checkbox" name="rg_used" value="${r}">${r}</label>`).join("")+`<label class="opt"><input type="checkbox" name="rg_used" value="None" data-solo>I didn't use any</label>`;
 
 /* ---------- registration logic ---------- */
 const ageFor=p=>AGE18.includes(p)?18:19;
 const TAIL=", and I agree that Tap Theory can use this information only to check if I qualify, assign me a study, verify my identity and province, and pay my study fee.";
 const consentText=p=>!p?"":CANADA.includes(p)?`I confirm I am ${ageFor(p)} or older, the legal gambling age in ${p}`+TAIL:"I confirm I am of legal gambling age where I live"+TAIL;
-const fR=$("#fReg");
-function updConsent(){const t=consentText(fR.province.value);
-  $("#consentText").textContent=t||"Select where you live in question 1 first.";
+function updConsent(){const t=consentText(fR.province.value),c=$("#consentText");
+  c.textContent=t||"Select where you live in question 1 first.";c.classList.toggle("empty",!t);
   $$("#consentOpts input").forEach(x=>x.disabled=!t)}
+const clearMsg=f=>{const s=f.querySelector(".status.bad");if(s){s.textContent="";s.className="status"}};
 fR.addEventListener("change",e=>{
   const t=e.target,p=fR.province.value;
   $("#provNote").hidden=!p||CANADA.includes(p);
-  if(t.name==="province"){updConsent();$$("#consentOpts input").forEach(x=>x.checked=false);$("#consentNote").hidden=true;$("#rest").hidden=false}
-  if(t.name==="consent"){$("#consentNote").hidden=t.value!=="no";$("#rest").hidden=t.value==="no"}
+  if(t.name==="province"){updConsent();$$("#consentOpts input").forEach(x=>x.checked=false);$("#consentNote").hidden=true;$("#rest").hidden=false;$("#send").hidden=false}
+  if(t.name==="consent"){const no=t.value==="no";$("#consentNote").hidden=!no;$("#rest").hidden=no;$("#send").hidden=no}
   if(t.name==="rg_tools"&&t.checked){
     if(t.dataset.solo!==undefined)$$("#rgTools input[type=checkbox]").forEach(x=>{if(x!==t)x.checked=false});
     else $$("#rgTools [data-solo]").forEach(x=>x.checked=false)}
@@ -518,16 +922,17 @@ fR.addEventListener("input",e=>e.target.closest("fieldset")?.classList.remove("b
 /* ---------- validation ---------- */
 function validate(form,rules){
   let first=null;
-  $$(`#${form.id} fieldset[data-req]`).forEach(fs=>{
-    if(fs.offsetParent===null)return;
-    const r=fs.dataset.req,ok=rules[r]?rules[r](form):!!form.querySelector(`input[name="${r}"]:checked`);
-    fs.classList.toggle("bad",!ok);if(!ok&&!first)first=fs;
-  });
-  if(first)first.scrollIntoView({behavior:"smooth",block:"center"});
+  status(form,rules).forEach(([fs,ok])=>{fs.classList.toggle("bad",!ok);if(!ok&&!first)first=fs});
+  if(first){
+    first.scrollIntoView({behavior:reduce?"auto":"smooth",block:"center"});
+    const c=first.querySelector("input:not([type=hidden]):not(:disabled),select,textarea");
+    if(c&&!matchMedia("(pointer:coarse)").matches)setTimeout(()=>c.focus({preventScroll:true}),350);
+    const st=form.querySelector(".status");if(st){st.className="status bad";st.textContent="A few answers are missing. We've marked them for you."}
+  }
   return !first;
 }
-const allRated=(f,name,list)=>list.every(([k])=>f.querySelector(`input[name="${name}__${k}"]:checked`));
-const checkedVals=(f,name)=>[...f.querySelectorAll(`input[name="${name}"]:checked`)].map(x=>x.value);
+// keep the progress bar + question ticks live, and clear stale messages as people type
+[fR,fP,fF].forEach(f=>["input","change"].forEach(ev=>f.addEventListener(ev,()=>{clearMsg(f);progress()})));
 
 async function post(path,body){
   const r=await fetch(path,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
@@ -535,20 +940,14 @@ async function post(path,body){
   if(!r.ok||!j.ok)throw new Error("fail");
   return j;
 }
-function busy(btn,on,txt){btn.disabled=on;if(txt)btn.textContent=txt}
+function busy(btn,on){btn.disabled=on;btn.classList.toggle("loading",on);btn.setAttribute("aria-busy",on)}
 const FAIL="That didn't send. Check your connection and try again, or email info@taptheory.co.";
 
 /* ---------- submit: register ---------- */
 fR.addEventListener("submit",async e=>{
   e.preventDefault();
-  if(fR.consent.value==="no"){validate(fR,{});return}
-  const ok=validate(fR,{
-    details:f=>f.first_name.value.trim()&&f.last_name.value.trim()&&/^\S+@\S+\.\S+$/.test(f.email.value.trim())&&f.phone.value.trim().length>=7&&f.city.value.trim(),
-    province:f=>!!f.province.value,
-    rg_tools:f=>checkedVals(f,"rg_tools").length>0,
-    terms:f=>f.terms.checked
-  });
-  if(!ok)return;
+  if(fR.consent.value==="no"){$("#consentNote").scrollIntoView({behavior:reduce?"auto":"smooth",block:"center"});return}
+  if(!validate(fR,RR))return;
   const st=$("#regStatus");st.className="status";st.textContent="Saving…";busy($("#regBtn"),true);
   const p=fR.province.value;
   const body={website:fR.website.value,first_name:fR.first_name.value.trim(),last_name:fR.last_name.value.trim(),email:fR.email.value.trim(),phone:fR.phone.value.trim(),city:fR.city.value.trim(),referral_code:fR.referral_code.value.trim(),
@@ -558,19 +957,18 @@ fR.addEventListener("submit",async e=>{
   try{
     const j=await post("/api/campaign/register",body);
     st.textContent="";
-    if(j.eligible){S={id:j.id,first:body.first_name,email:body.email,stage:"try"};save();go("try")}
+    if(j.eligible){S={id:j.id,first:body.first_name,email:body.email,stage:"try"};save();go("try");$("#unlocked").hidden=false}
     else{
       $("#outText").textContent=body.consider==="no"
         ?"We won't send you study invites. You can change your mind anytime by emailing info@taptheory.co."
         :"This study is only open to people living in Canada right now. We'll keep you on our list and reach out when there's a study in your area.";
-      S={};save();$$("#p-register,#p-try,#p-fb,#p-done").forEach(x=>x.hidden=true);$("#p-out").hidden=false;$("#stepper").hidden=true;window.scrollTo({top:0,behavior:"smooth"});$("#h-out").focus({preventScroll:true});
+      S={};save();render(true,"out");
     }
   }catch(err){st.className="status bad";st.textContent=FAIL}
   busy($("#regBtn"),false);
 });
 
 /* ---------- proof screenshots ---------- */
-let shots=[]; // {b64, url}
 async function shrink(file){
   if(!/^image\//.test(file.type)&&!/\.(jpe?g|png|webp|heic|heif)$/i.test(file.name))throw new Error("type");
   if(file.size>25e6)throw new Error("big");
@@ -585,28 +983,35 @@ async function shrink(file){
   return{url,b64:url.split(",")[1]};
 }
 function drawThumbs(){
-  $("#thumbs").innerHTML=shots.map((s,i)=>`<div><img src="${s.url}" alt="Screenshot ${i+1}"><button type="button" data-i="${i}" aria-label="Remove screenshot ${i+1}">✕</button></div>`).join("");
-  $("#drop").firstChild.textContent=shots.length?"Add another screenshot":"Tap to add screenshots";
-  if(shots.length>=2)$("#shotErr").closest("fieldset").classList.remove("bad");
+  const n=shots.length;
+  $("#thumbs").innerHTML=shots.map((s,i)=>`<div class="th"><img src="${s.url}" alt="Screenshot ${i+1}"><span class="num">${i+1}</span><button type="button" data-i="${i}" aria-label="Remove screenshot ${i+1}">✕</button></div>`).join("");
+  $("#dropText").textContent=n?"Add another screenshot":mouse.matches?"Click to add screenshots, or drop them here":"Tap to add screenshots";
+  $("#drop").hidden=n>=4;
+  const sc=$("#shotCount");sc.classList.toggle("ok",n>=2);
+  sc.textContent=n===0?"":n===1?"1 added. Add at least 1 more.":n<4?`${n} added. You can add up to ${4-n} more.`:"4 added. That's the maximum.";
+  if(n>=2)$("#shotErr").closest("fieldset").classList.remove("bad");
+  progress();
 }
-$("#file").addEventListener("change",async e=>{
-  const files=[...e.target.files];e.target.value="";
+async function addFiles(files){
   const st=$("#proofStatus");st.className="status";st.textContent="";
   for(const f of files){
     if(shots.length>=4){st.className="status bad";st.textContent="That's the maximum of 4 screenshots.";break}
     try{shots.push(await shrink(f))}catch(err){st.className="status bad";st.textContent="We couldn't read one of those files. Use a screenshot saved as an image."}
   }
   drawThumbs();
-});
+}
+$("#file").addEventListener("change",e=>{const files=[...e.target.files];e.target.value="";addFiles(files)});
+const dz=$("#drop");
+["dragenter","dragover"].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.classList.add("over")}));
+["dragleave","drop"].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.classList.remove("over")}));
+dz.addEventListener("drop",e=>addFiles([...(e.dataTransfer?.files||[])].filter(f=>/^image\//.test(f.type)||/\.(jpe?g|png|webp|heic|heif)$/i.test(f.name))));
 $("#thumbs").addEventListener("click",e=>{const b=e.target.closest("button");if(b){shots.splice(+b.dataset.i,1);drawThumbs()}});
 
-const fP=$("#fProof");
 fP.addEventListener("input",e=>e.target.closest("fieldset")?.classList.remove("bad"));
 fP.addEventListener("change",e=>e.target.closest("fieldset")?.classList.remove("bad"));
 fP.addEventListener("submit",async e=>{
   e.preventDefault();
-  const ok=validate(fP,{acct:f=>f.acct.value.trim().length>=3,shots:()=>shots.length>=2,own:f=>f.own.checked});
-  if(!ok)return;
+  if(!validate(fP,PR))return;
   const st=$("#proofStatus");st.className="status";st.textContent="Uploading… this can take a few seconds.";busy($("#proofBtn"),true);
   try{
     await post("/api/campaign/proof",{id:S.id,acct:fP.acct.value.trim(),notes:fP.notes.value.trim(),images:shots.map(s=>s.b64)});
@@ -618,7 +1023,6 @@ $("#skipProof").onclick=()=>go("fb");
 $("#backTry").onclick=()=>go("try");
 
 /* ---------- feedback ---------- */
-const fF=$("#fFb");
 fF.addEventListener("change",e=>{
   const t=e.target;
   if(t.name==="issues")$("#issuesMore").hidden=t.value!=="yes";
@@ -630,13 +1034,7 @@ fF.addEventListener("change",e=>{
 fF.addEventListener("input",e=>e.target.closest("fieldset")?.classList.remove("bad"));
 fF.addEventListener("submit",async e=>{
   e.preventDefault();
-  const ok=validate(fF,{
-    ease:f=>allRated(f,"ease",EASE),ux:f=>allRated(f,"ux",UX),
-    rgused:f=>checkedVals(f,"rg_used").length>0,
-    liked:f=>f.liked.value.trim(),frustrated:f=>f.frustrated.value.trim(),
-    confirm:f=>f.confirm.checked,terms2:f=>f.terms2.checked
-  });
-  if(!ok)return;
+  if(!validate(fF,FR))return;
   const val=(n,k)=>fF.querySelector(`input[name="${n}__${k}"]:checked`).value;
   const body={id:S.id,
     ease:Object.fromEntries(EASE.map(([k])=>[k,val("ease",k)])),
@@ -651,14 +1049,24 @@ fF.addEventListener("submit",async e=>{
   busy($("#fbBtn"),false);
 });
 
+/* ---------- done: copy ID ---------- */
+$("#copyId").onclick=async()=>{
+  const lab=$("#copyId span");
+  try{await navigator.clipboard.writeText(S.id);lab.textContent="Copied"}
+  catch(e){const r=document.createRange();r.selectNodeContents($("#doneId"));const s=getSelection();s.removeAllRanges();s.addRange(r);lab.textContent="Selected"}
+  setTimeout(()=>lab.textContent="Copy ID",1800);
+};
+
 /* ---------- terms + reset ---------- */
 const dlg=$("#terms");
-$$(".termsLink").forEach(a=>a.onclick=e=>{e.preventDefault();dlg.showModal()});
+$$(".termsLink").forEach(a=>a.onclick=e=>{e.preventDefault();dlg.showModal();document.body.classList.add("lock")});
 $("#closeTerms").onclick=()=>dlg.close();
+$("#okTerms").onclick=()=>dlg.close();
+dlg.addEventListener("close",()=>document.body.classList.remove("lock"));
 dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
 $("#reset").onclick=()=>{if(confirm("Clear this page on this device? Anything you've already submitted stays saved.")){S={};try{localStorage.removeItem(KEY)}catch(e){}location.href=location.pathname}};
 
-updConsent();render(false);
+updConsent();drawThumbs();render(false);
 </script>
 </body>
 </html>
