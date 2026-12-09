@@ -66,9 +66,9 @@ app.use(express.json({ limit: "20kb" }));
 app.post("/api/signup", async (req, res) => {
   const b = req.body || {};
   if (b.website) return res.json({ ok: true }); // honeypot: pretend success
-  if (limited(req.ip)) return res.status(429).json({ ok: false });
+  if (limited(req.ip, 30, "su")) return res.status(429).json({ ok: false }); // generous: mobile carriers share IPs
   const d = {
-    name: clean(b.name, 100), email: clean(b.email, 200).toLowerCase(), region: clean(b.region, 120),
+    name: clean(b.name, 100), email: clean(b.email, 200).toLowerCase(), region: clean(b.region, 120), source: clean(b.source, 160) || "direct",
     interests: (Array.isArray(b.interests) ? b.interests : []).slice(0, 6).map(x => clean(x, 80)),
     mode: clean(b.mode, 40), age_confirmed: !!b.age, terms_accepted: !!b.terms
   };
@@ -94,6 +94,12 @@ const ID_RE = /^JC-[A-Z0-9]{6}$/;
 const newId = () => { const a = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789", b = crypto.randomBytes(6); return "JC-" + [...b].map(x => a[x % a.length]).join(""); };
 const arr = (v, n, len) => (Array.isArray(v) ? v : []).slice(0, n).map(x => clean(x, len));
 const rate = (v, na) => (na && v === "NA") ? "NA" : (Number.isInteger(+v) && +v >= 1 && +v <= 5 ? +v : null);
+
+// Public sign-up page for sharing (Instagram stories etc.): /join?utm_source=instagram&utm_medium=story
+app.get(["/join", "/join/"], (req, res) => {
+  res.set("Cache-Control", "public, max-age=300");
+  res.sendFile(path.join(__dirname, "pages", "join.html"));
+});
 
 app.get([`/${CAMPAIGN_SLUG}`, `/${CAMPAIGN_SLUG}/`], (req, res) => {
   res.set({ "X-Robots-Tag": "noindex, nofollow, noarchive, nosnippet", "Cache-Control": "no-store", "Referrer-Policy": "no-referrer" });

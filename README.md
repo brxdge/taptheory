@@ -15,3 +15,9 @@ Push the files to GitHub; Railway redeploys automatically.
 ## Hidden Jackpot City page
 Link: https://YOUR-DOMAIN/jackpot-city-k7q2  (not in the menu, not linked anywhere, marked noindex)
 Edit the steps and the Jackpot City link at the top of the <script> in private/campaign.html (JC_URL and STEPS).
+
+## Public sign-up page (for Instagram Stories and sharing)
+Link: https://YOUR-DOMAIN/join
+Add tracking so the Sheet's "Source" column shows where each sign-up came from:
+  /join?utm_source=instagram&utm_medium=story&utm_campaign=YOUR-NAME
+Privacy Policy / Terms links: set PRIVACY_URL and TERMS_URL at the top of the script in pages/join.html.
