@@ -101,6 +101,11 @@ app.get(["/join", "/join/"], (req, res) => {
   res.sendFile(path.join(__dirname, "pages", "join.html"));
 });
 
+app.get(["/terms", "/terms/"], (req, res) => {
+  res.set("Cache-Control", "public, max-age=300");
+  res.sendFile(path.join(__dirname, "pages", "terms.html"));
+});
+
 app.get([`/${CAMPAIGN_SLUG}`, `/${CAMPAIGN_SLUG}/`], (req, res) => {
   res.set({ "X-Robots-Tag": "noindex, nofollow, noarchive, nosnippet", "Cache-Control": "no-store", "Referrer-Policy": "no-referrer" });
   res.sendFile(path.join(__dirname, "private", "campaign.html"));
